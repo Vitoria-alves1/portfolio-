@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitória Alves | Criação de Sites Profissionais & Automações</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        base: {
+                            bg: '#0B0F17',
+                            surface: '#121826',
+                            elevated: '#182032',
+                        },
+                        accent: {
+                            emerald: '#10B981',
+                            indigo: '#6366F1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0F17;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        
+        .surface-card {
+            background-color: #121826;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-header {
+            background: rgba(11, 15, 23, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-radial {
+            background: radial-gradient(circle at 70% 20%, rgba(16, 185, 129, 0.12) 0%, rgba(99, 102, 241, 0.10) 38%, transparent 70%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 55%, #6EE7B7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scrollbar sofisticada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        .project-card:hover .browser-preview {
+            transform: translateY(-4px);
+        }
+        .browser-preview {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Input invisível para troca rápida da foto de perfil -->
+    <input type="file" id="photo-upload-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+
+    <!-- Notificação Toast Flutuante -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-[#121826] border border-emerald-500/40 text-slate-100 px-4 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-400 shrink-0">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p id="toast-title" class="text-sm font-semibold text-white">Pronto!</p>
+                <p id="toast-msg" class="text-xs text-slate-400">Alteração salva com sucesso.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. HEADER FIXO -->
+    <header class="fixed top-0 inset-x-0 z-40 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Identidade Vitória Alves -->
+            <a href="#" class="flex items-center gap-3 group shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-indigo-600 p-0.5 shadow-lg shadow-emerald-500/15">
+                    <img src="GEM_PHOTO_3257E86B-AA6D-4DC8-9DA1-D5BF70E97F03_L0_001_recent_photo_E307F760-D504-495B-8986-008D5ED7186E.jpg" 
+                         alt="Vitória Alves" 
+                         data-profile-img
+                         onerror="handleProfileImgError(this)"
+                         class="w-full h-full object-cover object-top rounded-[10px] bg-[#121826]">
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white block leading-none">Vitória Alves</span>
+                    <span class="text-[11px] text-emerald-400 font-medium tracking-wide">Sites & Automações</span>
+                </div>
+            </a>
+
+            <!-- Navegação Desktop -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#projetos" class="hover:text-white transition-colors">Projetos</a>
+                <a href="#automacoes" class="hover:text-white transition-colors">Automações</a>
+                <a href="#sobre" class="hover:text-white transition-colors">Sobre</a>
+                <a href="#planos" class="hover:text-white transition-colors">Planos & Orçamento</a>
+                <a href="#faq" class="hover:text-white transition-colors">Dúvidas</a>
+            </nav>
+
+            <!-- Botões de Ação Header -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="toggleConfigDrawer()" class="px-3 py-2 rounded-xl bg-[#121826] hover:bg-[#182032] border border-white/10 text-slate-300 hover:text-white text-xs font-medium flex items-center gap-1.5 transition-all" title="Salvar seu número de WhatsApp e editar preços">
+                    <i data-lucide="settings-2" class="w-4 h-4 text-indigo-400"></i>
+                    <span class="hidden sm:inline">Configurar Meu WhatsApp</span>
+                    <span class="sm:hidden">Configurar</span>
+                </button>
+                <a href="#planos" onclick="quickWhatsAppHeader(event)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-emerald-600/20 transition-all flex items-center gap-1.5">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Falar no WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAINEL LATERAL DE CONFIGURAÇÃO DA VITÓRIA (WhatsApp, Preços e Foto) -->
+    <div id="config-overlay" onclick="toggleConfigDrawer()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="config-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#0B0F17] border-l border-white/10 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <div class="p-6 border-b border-white/10 flex items-center justify-between bg-[#121826]">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                    <i data-lucide="sliders" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-white text-base">Painel da Vitória</h3>
+                    <p class="text-xs text-slate-400">Salve seu WhatsApp e ajuste valores</p>
+                </div>
+            </div>
+            <button onclick="toggleConfigDrawer()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div class="p-6 overflow-y-auto space-y-6 flex-1">
+            <!-- WhatsApp -->
+            <div class="bg-[#121826] p-4 rounded-2xl border border-white/10 space-y-3">
+                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-400">Seu Número de WhatsApp (com DDD)</label>
+                <input type="text" id="cfg-whatsapp" placeholder="Ex: 5518999999999" oninput="saveSettings()" class="w-full bg-[#0B0F17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                <p class="text-[11px] text-slate-400 leading-relaxed">Coloque <strong>55 + DDD + Número</strong> (somente números). Fica salvo no seu navegador automaticamente!</p>
+            </div>
+
+            <!-- Foto de Perfil -->
+            <div class="bg-[#121826] p-4 rounded-2xl border border-white/10 space-y-3">
+                <label class="block text-xs font-bold uppercase tracking-wider text-indigo-400">Foto de Perfil</label>
+                <div class="flex items-center gap-3">
+                    <img src="GEM_PHOTO_3257E86B-AA6D-4DC8-9DA1-D5BF70E97F03_L0_001_recent_photo_E307F760-D504-495B-8986-008D5ED7186E.jpg" data-profile-img onerror="handleProfileImgError(this)" class="w-14 h-14 rounded-xl object-cover object-top border border-white/15">
+                    <div class="space-y-1.5">
+                        <button type="button" onclick="triggerPhotoUpload()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors flex items-center gap-1.5">
+                            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                            <span>Trocar Foto Agora</span>
+                        </button>
+                        <p class="text-[11px] text-slate-400">No GitHub Pages, basta subir sua foto como <code class="text-emerald-400">foto.jpg</code> na mesma pasta.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preços dos Pacotes -->
+            <div class="bg-[#121826] p-4 rounded-2xl border border-white/10 space-y-3">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Valores Iniciais dos Pacotes (R$)</p>
+                
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">1. Landing Page / Página Única Express</label>
+                    <input type="number" id="cfg-price-lp" value="350" oninput="saveSettings()" class="w-full bg-[#0B0F17] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">2. Site Institucional / Cardápio Completo</label>
+                    <input type="number" id="cfg-price-inst" value="550" oninput="saveSettings()" class="w-full bg-[#0B0F17] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">3. Site + Automação WhatsApp/Promoções</label>
+                    <input type="number" id="cfg-price-auto" value="750" oninput="saveSettings()" class="w-full bg-[#0B0F17] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+                </div>
+            </div>
+        </div>
+
+        <div class="p-5 border-t border-white/10 bg-[#121826] flex gap-3">
+            <button onclick="resetSettings()" class="flex-1 py-2.5 rounded-xl border border-white/10 text-slate-300 hover:text-white text-xs sm:text-sm font-medium transition-colors">
+                Restaurar Padrão
+            </button>
+            <button onclick="toggleConfigDrawer(); showToast('Configurações salvas!', 'Seu WhatsApp e valores já estão atualizados.')" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition-all">
+                Salvar & Fechar
+            </button>
+        </div>
+    </aside>
+
+    <!-- 2. HERO SECTION DE ALTO IMPACTO -->
+    <section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 hero-radial overflow-hidden">
+        <!-- Grade sutil editorial -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Coluna Esquerda: Copywriting de Venda -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs sm:text-sm font-medium mb-6">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        Disponível para novos projetos • Condição especial de lançamento
+                    </div>
+
+                    <!-- Headline -->
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] tracking-tight text-gradient leading-[1.13] mb-6">
+                        Sites profissionais que transformam visitantes em clientes todos os dias.
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        Olá, eu sou a <strong class="text-white font-semibold">Vitória Alves</strong>. Desenvolvo sites rápidos, responsivos e prontos para vender no Google e Instagram, além de automações no WhatsApp que economizam horas do seu atendimento.
+                    </p>
+
+                    <!-- CTAs Principais -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+                        <a href="#projetos" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm sm:text-base shadow-xl shadow-emerald-600/20 transition-all flex items-center justify-center gap-2.5 group">
+                            <span>Ver Sites Prontos por Nicho</span>
+                            <i data-lucide="arrow-down-right" class="w-5 h-5 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform"></i>
+                        </a>
+                        <a href="#planos" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-[#121826] hover:bg-[#182032] border border-white/15 text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="calculator" class="w-4 h-4 text-indigo-400"></i>
+                            <span>Pedir Orçamento no WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <!-- 4 Destaques Rápidos -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <div class="surface-card rounded-2xl p-3.5 text-left">
+                            <i data-lucide="zap" class="w-4 h-4 text-emerald-400 mb-1.5"></i>
+                            <div class="text-xs font-bold text-white">Entrega em até 7 dias</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">Agilidade real</div>
+                        </div>
+                        <div class="surface-card rounded-2xl p-3.5 text-left">
+                            <i data-lucide="smartphone" class="w-4 h-4 text-indigo-400 mb-1.5"></i>
+                            <div class="text-xs font-bold text-white">100% Adaptado</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">Para celular e PC</div>
+                        </div>
+                        <div class="surface-card rounded-2xl p-3.5 text-left">
+                            <i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400 mb-1.5"></i>
+                            <div class="text-xs font-bold text-white">Formação SENAI</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">Base técnica sólida</div>
+                        </div>
+                        <div class="surface-card rounded-2xl p-3.5 text-left">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-indigo-400 mb-1.5"></i>
+                            <div class="text-xs font-bold text-white">Sem Mensalidade</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">O site é 100% seu</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Moldura Editorial de Retrato da Vitória Alves -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-[360px]">
+                        <!-- Brilho de fundo sutil -->
+                        <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-emerald-500/25 via-indigo-500/20 to-transparent blur-xl opacity-80"></div>
+                        
+                        <!-- Card do Retrato -->
+                        <div class="relative surface-card rounded-[2rem] p-3 shadow-2xl">
+                            <div class="relative aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-[#182032]">
+                                <img src="GEM_PHOTO_3257E86B-AA6D-4DC8-9DA1-D5BF70E97F03_L0_001_recent_photo_E307F760-D504-495B-8986-008D5ED7186E.jpg" 
+                                     alt="Vitória Alves — Desenvolvedora Web e Especialista em Automações" 
+                                     data-profile-img
+                                     onerror="handleProfileImgError(this)"
+                                     class="w-full h-full object-cover object-top">
+                                
+                                <!-- Gradiente inferior para leitura perfeita -->
+                                <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0B0F17] via-[#0B0F17]/75 to-transparent"></div>
+
+                                <!-- Botão discreto Trocar Foto -->
+                                <button type="button" onclick="triggerPhotoUpload()" class="absolute top-3 right-3 px-2.5 py-1.5 rounded-xl bg-[#0B0F17]/80 hover:bg-[#0B0F17] backdrop-blur-md border border-white/15 text-slate-200 hover:text-white text-[11px] font-medium flex items-center gap-1.5 transition-all" title="Trocar foto de perfil">
+                                    <i data-lucide="camera" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                    <span>Trocar Foto</span>
+                                </button>
+
+                                <!-- Crachá inferior -->
+                                <div class="absolute bottom-3.5 inset-x-3.5 flex items-center justify-between gap-2 bg-[#121826]/90 backdrop-blur-md border border-white/10 rounded-2xl p-3">
+                                    <div>
+                                        <p class="font-display font-bold text-sm text-white leading-tight">Vitória Alves</p>
+                                        <p class="text-[11px] text-emerald-400 font-medium">Desenvolvedora Web • SENAI</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-[11px] font-semibold">
+                                        5 Sites no Ar
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. VITRINE DE SITES REAIS (OS 5 PROJETOS NO GITHUB PAGES) -->
+    <section id="projetos" class="py-20 lg:py-28 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-emerald-400 font-semibold text-xs uppercase tracking-widest block mb-2">Portfólio Real & Interativo</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Projetos Modelo & Demonstrações ao Vivo</h2>
+                    <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+                        Clique em <strong class="text-slate-200">"Abrir Site ao Vivo"</strong> para navegar nos sites reais que já desenvolvi e testar como eles funcionam no celular e no computador.
+                    </p>
+                </div>
+
+                <!-- Filtros por Nicho -->
+                <div class="flex flex-wrap gap-2 bg-[#121826] p-1.5 rounded-2xl border border-white/10 self-start lg:self-auto" id="project-filters">
+                    <button data-filter="todos" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white transition-all">Todos (5)</button>
+                    <button data-filter="Saúde & Estética" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all">Saúde & Estética</button>
+                    <button data-filter="Jurídico & Consultoria" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all">Jurídico & Consultoria</button>
+                    <button data-filter="Delivery & Local" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all">Delivery & Local</button>
+                </div>
+            </div>
+
+            <!-- Grid dos 5 Projetos Reais -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Cards gerados dinamicamente com os links reais do GitHub Pages -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SEÇÃO DE AUTOMAÇÕES INTELIGENTES -->
+    <section id="automacoes" class="py-20 lg:py-28 bg-[#121826]/55 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-14">
+                <span class="text-indigo-400 font-semibold text-xs uppercase tracking-widest block mb-2">Eficiência & Escala</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-4">Pare de perder vendas por demora no atendimento</h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Além de criar o seu site, configuro automações práticas que trabalham por você 24 horas por dia — sem complicação técnica e focadas em gerar mais vendas e economizar seu tempo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Automação 1: Grupos de Promoções -->
+                <div class="surface-card rounded-3xl p-7 hover:border-emerald-500/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
+                                <i data-lucide="megaphone" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 text-xs font-semibold">Ideal para Afiliados & Lojas</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2.5">Automação para Grupos de Promoções</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Captura links de ofertas, formata mensagens persuasivas com preço atual, percentual de desconto e seu link de afiliado ou loja, e dispara automaticamente no WhatsApp e Telegram nos melhores horários.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">WhatsApp & Telegram</span>
+                        <button onclick="selectAddonAndScroll('Bot de Grupo de Promoções')" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                            <span>Incluir no orçamento</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Automação 2: Atendimento & Triagem no WhatsApp -->
+                <div class="surface-card rounded-3xl p-7 hover:border-indigo-500/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-400">
+                                <i data-lucide="bot" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-xs font-semibold">Atendimento 24/7</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2.5">Atendimento & Triagem no WhatsApp</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Responde clientes instantaneamente a qualquer hora, envia seu cardápio digital, catálogo de serviços ou tabela de preços na hora e encaminha o cliente já filtrado e pronto para fechar com você.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">Resposta em segundos</span>
+                        <button onclick="selectAddonAndScroll('Automação de WhatsApp')" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
+                            <span>Incluir no orçamento</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Automação 3: Lembrete e Confirmação de Agendamentos -->
+                <div class="surface-card rounded-3xl p-7 hover:border-emerald-500/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
+                                <i data-lucide="calendar-check-2" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 text-xs font-semibold">Clínicas, Salões & Personal</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2.5">Lembrete e Confirmação de Agendamentos</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Envia mensagens automáticas de confirmação antes do horário marcado pelo cliente. Reduz drasticamente os "furos" na agenda e evita horários vazios no seu dia de trabalho.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">Menos faltas na agenda</span>
+                        <button onclick="selectAddonAndScroll('Automação de WhatsApp')" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                            <span>Incluir no orçamento</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Automação 4: Captura de Leads para Planilha & Alerta -->
+                <div class="surface-card rounded-3xl p-7 hover:border-indigo-500/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-400">
+                                <i data-lucide="bell-ring" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-xs font-semibold">Organização Comercial</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2.5">Captura de Leads para Planilha & Alerta</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Todo orçamento ou contato preenchido no seu site é salvo automaticamente em uma planilha organizada e dispara um alerta imediato no seu celular para você chamar o cliente enquanto ele ainda está interessado.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">Zero leads perdidos</span>
+                        <button onclick="selectAddonAndScroll('Automação de WhatsApp')" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
+                            <span>Incluir no orçamento</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SEÇÃO SOBRE / POR QUE CONTRATAR A VITÓRIA? -->
+    <section id="sobre" class="py-20 lg:py-28 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="surface-card rounded-[2rem] p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Foto na Seção Sobre -->
+                <div class="lg:col-span-4 flex flex-col items-center">
+                    <div class="relative w-60 sm:w-68 aspect-square rounded-3xl overflow-hidden border-2 border-emerald-500/30 shadow-xl bg-[#182032]">
+                        <img src="GEM_PHOTO_3257E86B-AA6D-4DC8-9DA1-D5BF70E97F03_L0_001_recent_photo_E307F760-D504-495B-8986-008D5ED7186E.jpg" 
+                             alt="Vitória Alves" 
+                             data-profile-img
+                             onerror="handleProfileImgError(this)"
+                             class="w-full h-full object-cover object-top">
+                    </div>
+                    <button type="button" onclick="triggerPhotoUpload()" class="mt-3 text-xs text-slate-400 hover:text-emerald-400 flex items-center gap-1.5 transition-colors">
+                        <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                        <span>Alterar imagem de perfil</span>
+                    </button>
+                </div>
+
+                <!-- Conteúdo Estratégico -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div>
+                        <span class="text-emerald-400 font-semibold text-xs uppercase tracking-widest block mb-2">Transparência & Compromisso</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl text-white">Por que contratar a Vitória para o seu projeto?</h2>
+                    </div>
+
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Diferente de grandes agências onde seu projeto entra em uma fila interminável e é atendido por várias pessoas diferentes, comigo você tem <strong class="text-white">atendimento direto, rápido e 100% dedicado</strong> do início à entrega.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="bg-[#0B0F17]/80 border border-white/5 rounded-2xl p-4 flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Base Técnica pelo SENAI</h4>
+                                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Desenvolvimento estruturado com boas práticas modernas, código limpo, rápido e seguro.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#0B0F17]/80 border border-white/5 rounded-2xl p-4 flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Condição de Primeiros Parceiros</h4>
+                                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Valores especiais de lançamento para construir cases de sucesso em troca da sua avaliação sincera após a entrega.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#0B0F17]/80 border border-white/5 rounded-2xl p-4 flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="gauge" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Foco Total em Celular</h4>
+                                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Mais de 85% dos seus clientes acessam pelo Instagram ou WhatsApp. Seu site abre perfeito na tela do celular.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#0B0F17]/80 border border-white/5 rounded-2xl p-4 flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="eye" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Você Aprova Antes de Pagar o Final</h4>
+                                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Envio o link de teste durante a criação para você acompanhar tudo e pedir ajustes antes da publicação.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PACOTES TRANSPARENTES & SIMULADOR INTERATIVO DE ORÇAMENTO -->
+    <section id="planos" class="py-20 lg:py-28 bg-[#121826]/55 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-emerald-400 font-semibold text-xs uppercase tracking-widest block mb-2">Investimento Acessível & Claro</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-3">Planos sob medida para o seu negócio</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Valores promocionais de lançamento sem mensalidade obrigatória de manutenção.</p>
+            </div>
+
+            <!-- 3 Pacotes Transparentes -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 mb-16">
+                <!-- Pacote 1 -->
+                <div class="surface-card rounded-3xl p-7 flex flex-col justify-between hover:border-white/20 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-white/5 text-slate-300 text-xs font-semibold">Rápido & Direto</span>
+                            <span class="text-xs text-slate-400">3 a 5 dias</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Landing Page / Página Única Express</h3>
+                        <p class="text-slate-400 text-sm mb-5">Ideal para campanhas no Instagram/Google, bio profissional, personal trainers ou captação rápida de clientes.</p>
+                        
+                        <div class="mb-6 pb-5 border-b border-white/10">
+                            <span class="text-xs text-slate-400 block">A partir de</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-sm text-slate-400">R$</span>
+                                <span id="pkg-lp-display" class="font-display font-extrabold text-4xl text-white">350</span>
+                                <span class="text-xs text-emerald-400 ml-1">pagamento único</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-slate-300 mb-7">
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Página moderna 100% responsiva</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Botão direto para o seu WhatsApp</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Hospedagem gratuita inclusa (ou seu domínio)</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Links das redes sociais e localização</span></li>
+                        </ul>
+                    </div>
+
+                    <button onclick="choosePlan('Landing Page Express')" class="w-full py-3.5 px-5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                        <span>Simular este plano</span>
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Pacote 2 (Destaque) -->
+                <div class="relative rounded-3xl p-7 bg-gradient-to-b from-emerald-950/45 to-[#121826] border-2 border-emerald-500 shadow-2xl shadow-emerald-500/10 flex flex-col justify-between">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-emerald-500 text-slate-950 text-xs font-extrabold uppercase tracking-wider">
+                        Mais Procurado
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-semibold">Autoridade & Vendas</span>
+                            <span class="text-xs text-emerald-300">5 a 7 dias</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Site Institucional / Cardápio Completo</h3>
+                        <p class="text-slate-300 text-sm mb-5">Perfeito para clínicas, escritórios, salões de beleza, hamburguerias e empresas locais.</p>
+                        
+                        <div class="mb-6 pb-5 border-b border-white/10">
+                            <span class="text-xs text-emerald-300 block">A partir de</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-sm text-emerald-300">R$</span>
+                                <span id="pkg-inst-display" class="font-display font-extrabold text-4xl text-white">550</span>
+                                <span class="text-xs text-emerald-400 ml-1">pagamento único</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-slate-200 mb-7">
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Estrutura completa (Serviços, Galeria, Sobre, Contato)</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Cardápio interativo ou catálogo de serviços</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Otimização básica para buscas no Google</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Suporte pós-entrega para pequenos ajustes</span></li>
+                        </ul>
+                    </div>
+
+                    <button onclick="choosePlan('Site Institucional / Cardápio Completo')" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2">
+                        <span>Simular este plano</span>
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Pacote 3 -->
+                <div class="surface-card rounded-3xl p-7 flex flex-col justify-between hover:border-indigo-500/40 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 text-xs font-semibold">Combo Completo</span>
+                            <span class="text-xs text-slate-400">7 a 10 dias</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Site + Automação WhatsApp/Promoções</h3>
+                        <p class="text-slate-400 text-sm mb-5">Para quem quer o site profissional funcionando junto com atendimento automático ou disparo de ofertas.</p>
+                        
+                        <div class="mb-6 pb-5 border-b border-white/10">
+                            <span class="text-xs text-slate-400 block">A partir de</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-sm text-indigo-300">R$</span>
+                                <span id="pkg-auto-display" class="font-display font-extrabold text-4xl text-white">750</span>
+                                <span class="text-xs text-indigo-300 ml-1">pagamento único</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-slate-300 mb-7">
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i><span>Tudo do Site Institucional / Cardápio Completo</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i><span>Automação de WhatsApp ou Bot de Grupo de Promoções</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i><span>Captura de leads direto para planilha</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i><span>Treinamento em vídeo de como usar tudo</span></li>
+                        </ul>
+                    </div>
+
+                    <button onclick="choosePlan('Site + Automação WhatsApp/Promoções')" class="w-full py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                        <span>Simular este plano</span>
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SIMULADOR INTERATIVO DE ORÇAMENTO -->
+            <div id="simulador-box" class="surface-card rounded-[2rem] p-6 sm:p-10 border-emerald-500/25 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-white/10">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Simulador Rápido</span>
+                        <h3 class="font-display font-bold text-2xl text-white mt-1">Monte seu orçamento e envie direto para a Vitória</h3>
+                    </div>
+                    <span id="reference-badge" class="hidden px-3.5 py-1.5 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">
+                        Referência selecionada
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Controles do Cliente -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Tipo de Projeto -->
+                        <div>
+                            <label class="block text-sm font-bold text-white mb-3">1. Escolha o modelo base:</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <button type="button" onclick="setSimPlan('Landing Page Express')" data-plan="Landing Page Express" class="sim-plan-btn p-3.5 rounded-2xl border text-left transition-all border-white/10 bg-[#0B0F17]">
+                                    <div class="font-bold text-xs sm:text-sm text-white">Landing Page Express</div>
+                                    <div class="text-[11px] text-slate-400 mt-1">Página única rápida</div>
+                                </button>
+                                <button type="button" onclick="setSimPlan('Site Institucional / Cardápio Completo')" data-plan="Site Institucional / Cardápio Completo" class="sim-plan-btn active p-3.5 rounded-2xl border text-left transition-all border-emerald-500 bg-emerald-500/10">
+                                    <div class="font-bold text-xs sm:text-sm text-white">Site / Cardápio</div>
+                                    <div class="text-[11px] text-emerald-300 mt-1">Completo & profissional</div>
+                                </button>
+                                <button type="button" onclick="setSimPlan('Site + Automação WhatsApp/Promoções')" data-plan="Site + Automação WhatsApp/Promoções" class="sim-plan-btn p-3.5 rounded-2xl border text-left transition-all border-white/10 bg-[#0B0F17]">
+                                    <div class="font-bold text-xs sm:text-sm text-white">Site + Automação</div>
+                                    <div class="text-[11px] text-slate-400 mt-1">Vendas no piloto automático</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Extras -->
+                        <div>
+                            <label class="block text-sm font-bold text-white mb-3">2. Adicionar recursos extras (opcional):</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#0B0F17] border border-white/10 hover:border-emerald-500/40 cursor-pointer transition-all">
+                                    <input type="checkbox" value="Automação de WhatsApp" data-price="180" data-days="2" onchange="updateSimulator()" class="sim-addon mt-1 w-4 h-4 accent-emerald-500">
+                                    <div>
+                                        <span class="text-xs sm:text-sm font-semibold text-white block">Automação de WhatsApp</span>
+                                        <span class="text-[11px] text-slate-400">Triagem e respostas 24h (+R$ 180)</span>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#0B0F17] border border-white/10 hover:border-emerald-500/40 cursor-pointer transition-all">
+                                    <input type="checkbox" value="Bot de Grupo de Promoções" data-price="200" data-days="2" onchange="updateSimulator()" class="sim-addon mt-1 w-4 h-4 accent-emerald-500">
+                                    <div>
+                                        <span class="text-xs sm:text-sm font-semibold text-white block">Bot de Grupo de Promoções</span>
+                                        <span class="text-[11px] text-slate-400">Disparo automático de ofertas (+R$ 200)</span>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#0B0F17] border border-white/10 hover:border-emerald-500/40 cursor-pointer transition-all">
+                                    <input type="checkbox" value="Criação de Textos/Copy" data-price="90" data-days="1" onchange="updateSimulator()" class="sim-addon mt-1 w-4 h-4 accent-emerald-500">
+                                    <div>
+                                        <span class="text-xs sm:text-sm font-semibold text-white block">Criação de Textos/Copy</span>
+                                        <span class="text-[11px] text-slate-400">Escrevo todos os textos (+R$ 90)</span>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#0B0F17] border border-white/10 hover:border-emerald-500/40 cursor-pointer transition-all">
+                                    <input type="checkbox" value="Configuração Google Meu Negócio" data-price="80" data-days="1" onchange="updateSimulator()" class="sim-addon mt-1 w-4 h-4 accent-emerald-500">
+                                    <div>
+                                        <span class="text-xs sm:text-sm font-semibold text-white block">Google Meu Negócio</span>
+                                        <span class="text-[11px] text-slate-400">Destaque no mapa local (+R$ 80)</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Dados do Cliente -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1.5">Seu Nome</label>
+                                <input type="text" id="sim-client-name" oninput="updateSimulator()" placeholder="Ex: Ana Paula" class="w-full bg-[#0B0F17] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1.5">Seu Negócio / Nicho</label>
+                                <input type="text" id="sim-client-niche" oninput="updateSimulator()" placeholder="Ex: Clínica Odontológica" class="w-full bg-[#0B0F17] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resumo & Envio WhatsApp -->
+                    <div class="lg:col-span-5 bg-[#0B0F17] border border-white/10 rounded-3xl p-6 space-y-5">
+                        <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Resumo da Simulação</span>
+                            <span class="text-xs text-emerald-400 font-semibold">50% entrada • 50% entrega</span>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-400">Plano:</span>
+                                <span id="sim-summary-plan" class="font-semibold text-white text-right">Site Institucional / Cardápio Completo</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-400">Prazo estimado:</span>
+                                <span id="sim-summary-days" class="font-semibold text-white">5 a 7 dias úteis</span>
+                            </div>
+                            <div class="pt-3 border-t border-white/10 flex items-baseline justify-between">
+                                <span class="text-xs text-slate-400">Investimento estimado:</span>
+                                <div class="text-right">
+                                    <span class="font-display font-extrabold text-3xl text-emerald-400">R$ <span id="sim-summary-total">550</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] text-slate-400">Mensagem pronta para enviar:</span>
+                                <button type="button" onclick="copySimMessage()" class="text-[11px] text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1">
+                                    <i data-lucide="copy" class="w-3 h-3"></i>
+                                    <span>Copiar</span>
+                                </button>
+                            </div>
+                            <textarea id="sim-message-box" rows="5" readonly class="w-full bg-[#121826] border border-white/10 rounded-xl p-3 text-xs text-slate-300 font-mono leading-relaxed focus:outline-none resize-none"></textarea>
+                        </div>
+
+                        <button type="button" onclick="sendSimToWhatsApp()" class="w-full py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base shadow-xl shadow-emerald-600/20 transition-all flex items-center justify-center gap-2.5">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Enviar Proposta no WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FAQ (QUEBRA DE OBJEÇÕES DE CLIENTES LOCAIS) -->
+    <section id="faq" class="py-20 lg:py-24 border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-indigo-400 font-semibold text-xs uppercase tracking-widest block mb-2">Dúvidas Frequentes</span>
+                <h2 class="font-display font-bold text-3xl text-white">Perguntas comuns antes de fechar</h2>
+            </div>
+
+            <div class="space-y-4">
+                <details class="surface-card rounded-2xl p-5 group" open>
+                    <summary class="font-display font-bold text-base text-white cursor-pointer flex items-center justify-between list-none">
+                        <span>Preciso pagar mensalidade pelo site depois de pronto?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-emerald-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                        <strong class="text-slate-200">Não!</strong> Você paga apenas uma única vez pelo desenvolvimento do site. Posso publicar seu site em hospedagem moderna e gratuita (como GitHub Pages ou Vercel) sem custo mensal, ou conectar no seu domínio próprio <code class="text-emerald-400">.com.br</code> (que custa cerca de R$ 40 por ano no Registro.br).
+                    </p>
+                </details>
+
+                <details class="surface-card rounded-2xl p-5 group">
+                    <summary class="font-display font-bold text-base text-white cursor-pointer flex items-center justify-between list-none">
+                        <span>Como funciona a forma de pagamento?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-emerald-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                        Trabalhamos com total segurança para ambos os lados: <strong class="text-slate-200">50% de entrada</strong> para iniciar o projeto e <strong class="text-slate-200">50% somente na entrega final</strong>, depois que você testar o link do seu site funcionando e aprovar tudo. Aceito Pix e transferência.
+                    </p>
+                </details>
+
+                <details class="surface-card rounded-2xl p-5 group">
+                    <summary class="font-display font-bold text-base text-white cursor-pointer flex items-center justify-between list-none">
+                        <span>Qual é o prazo de entrega do meu site?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-emerald-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                        Páginas únicas (Landing Pages) ficam prontas em <strong class="text-slate-200">3 a 5 dias úteis</strong>. Sites completos, cardápios digitais e projetos com automação levam de <strong class="text-slate-200">5 a 10 dias úteis</strong> após o envio das informações básicas do seu negócio.
+                    </p>
+                </details>
+
+                <details class="surface-card rounded-2xl p-5 group">
+                    <summary class="font-display font-bold text-base text-white cursor-pointer flex items-center justify-between list-none">
+                        <span>Eu não tenho textos nem fotos profissionais, você ajuda?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-emerald-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                        Sim! Você só precisa me contar o básico sobre os seus serviços, horários e diferenciais. Eu organizo toda a estrutura persuasiva e utilizo imagens profissionais licenciadas caso você ainda não tenha fotos próprias.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. RODAPÉ PROFISSIONAL -->
+    <footer class="border-t border-white/10 bg-[#080B11] py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                <!-- Coluna 1 -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <img src="GEM_PHOTO_3257E86B-AA6D-4DC8-9DA1-D5BF70E97F03_L0_001_recent_photo_E307F760-D504-495B-8986-008D5ED7186E.jpg" 
+                             alt="Vitória Alves" 
+                             data-profile-img
+                             onerror="handleProfileImgError(this)"
+                             class="w-10 h-10 rounded-xl object-cover object-top border border-emerald-500/40">
+                        <div>
+                            <span class="font-display font-bold text-lg text-white block leading-none">Vitória Alves</span>
+                            <span class="text-xs text-emerald-400">Sites & Automações Inteligentes</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-sm">
+                        Desenvolvimento web moderno e automações para negócios locais, profissionais liberais e criadores digitais.
+                    </p>
+                </div>
+
+                <!-- Coluna 2: Links dos Projetos Reais -->
+                <div>
+                    <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-3">Demonstrações ao Vivo</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+                        <li><a href="https://vitoria-alves1.github.io/teste-advocacia/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">• Escritório de Advocacia</a></li>
+                        <li><a href="https://vitoria-alves1.github.io/site-dentista/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">• Clínica Odontológica / Dentista</a></li>
+                        <li><a href="https://vitoria-alves1.github.io/personal-trainer-e-consultoria/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">• Personal Trainer & Consultoria</a></li>
+                        <li><a href="https://vitoria-alves1.github.io/cardapio-hamburgueria/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">• Cardápio Digital & Hamburgueria</a></li>
+                        <li><a href="https://vitoria-alves1.github.io/salao-de-beleza/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">• Salão de Beleza & Estética</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Contato Direto -->
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider">Vamos conversar?</h4>
+                    <p class="text-xs sm:text-sm text-slate-400">Solicite uma demonstração ou tire suas dúvidas sem compromisso pelo WhatsApp.</p>
+                    <button type="button" onclick="quickWhatsAppHeader(event)" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Chamar Vitória no WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; <span id="year-display"></span> Vitória Alves. Todos os direitos reservados.</p>
+                <p>Desenvolvido com foco em performance e conversão.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT COMPLETO -->
+    <script>
+        // 1. OS 5 PROJETOS REAIS DA VITÓRIA ALVES NO GITHUB PAGES
+        const realProjects = [
+            {
+                id: 'advocacia',
+                title: 'Escritório de Advocacia',
+                category: 'Jurídico & Consultoria',
+                url: 'https://vitoria-alves1.github.io/teste-advocacia/',
+                displayDomain: 'vitoria-alves1.github.io/teste-advocacia',
+                tag: 'Autoridade & Credibilidade',
+                recommendedPlan: 'Site Institucional / Cardápio Completo',
+                description: 'Site jurídico sob medida com apresentação clara das áreas de atuação, transmissão de confiança profissional e botão direto para agendamento de consulta.',
+                mockup: `
+                    <div class="h-44 bg-gradient-to-br from-slate-900 via-[#111927] to-amber-950/30 p-4 text-white flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between border-b border-amber-500/25 pb-2">
+                            <div class="flex items-center gap-1.5">
+                                <div class="w-2.5 h-2.5 rotate-45 bg-amber-400"></div>
+                                <span class="font-serif font-bold text-xs tracking-wider text-amber-300">ADVOCACIA & CONSULTORIA</span>
+                            </div>
+                            <span class="text-[9px] text-slate-300">Áreas • Sobre • Contato</span>
+                        </div>
+                        <div class="my-auto space-y-2">
+                            <span class="text-[9px] uppercase tracking-widest text-amber-400 font-semibold">Defesa Estratégica</span>
+                            <h4 class="font-serif font-bold text-sm leading-snug text-white">Excelência jurídica e atendimento personalizado para proteger seus direitos.</h4>
+                            <div class="pt-1 flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-bold text-[9px]">Agendar Consulta</span>
+                                <span class="text-[9px] text-slate-400">Atendimento Online & Presencial</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'dentista',
+                title: 'Clínica Odontológica / Dentista',
+                category: 'Saúde & Estética',
+                url: 'https://vitoria-alves1.github.io/site-dentista/',
+                displayDomain: 'vitoria-alves1.github.io/site-dentista',
+                tag: 'Agendamentos Rápidos',
+                recommendedPlan: 'Site Institucional / Cardápio Completo',
+                description: 'Portal moderno para clínicas odontológicas com destaque para tratamentos estéticos, implantes, prova social e agendamento ágil pelo WhatsApp.',
+                mockup: `
+                    <div class="h-44 bg-gradient-to-br from-sky-50 via-white to-teal-50 p-4 text-slate-800 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xs text-teal-800 flex items-center gap-1.5">
+                                <span class="w-3 h-3 rounded-full bg-teal-500 inline-block"></span> OdontoCare
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full bg-teal-600 text-white text-[9px] font-semibold">Marcar Avaliação</span>
+                        </div>
+                        <div class="grid grid-cols-12 gap-2 items-center my-auto">
+                            <div class="col-span-7 space-y-1.5">
+                                <span class="text-[8px] font-bold uppercase text-teal-700 bg-teal-100 px-1.5 py-0.5 rounded">Saúde & Estética</span>
+                                <h4 class="font-bold text-sm leading-tight text-slate-900">Transforme seu sorriso com tecnologia e conforto.</h4>
+                                <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[9px] font-bold">Chamar no WhatsApp</span>
+                            </div>
+                            <div class="col-span-5 flex justify-center">
+                                <div class="w-20 h-24 rounded-2xl bg-gradient-to-tr from-teal-500 to-sky-400 p-2 flex flex-col justify-end shadow">
+                                    <div class="bg-white/95 rounded-lg p-1.5 text-[8px] font-bold text-teal-900 text-center">Implantes • Clareamento</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'personal',
+                title: 'Personal Trainer & Consultoria Online',
+                category: 'Saúde & Estética',
+                url: 'https://vitoria-alves1.github.io/personal-trainer-e-consultoria/',
+                displayDomain: 'vitoria-alves1.github.io/personal-trainer...',
+                tag: 'Alta Conversão',
+                recommendedPlan: 'Landing Page Express',
+                description: 'Página de vendas de alto impacto para planos de treino presencial e consultoria online, com apresentação de resultados e matrícula rápida.',
+                mockup: `
+                    <div class="h-44 bg-gradient-to-br from-zinc-950 via-neutral-900 to-emerald-950/50 p-4 text-white flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span class="font-display font-extrabold text-xs tracking-wider text-emerald-400">TEAM PERFORMANCE</span>
+                            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[8px] font-bold">VAGAS ABERTAS</span>
+                        </div>
+                        <div class="my-auto space-y-2">
+                            <h4 class="font-display font-extrabold text-sm leading-tight text-white">Treinos 100% personalizados para acelerar seus resultados.</h4>
+                            <div class="flex items-center gap-2 pt-1">
+                                <span class="px-2.5 py-1 rounded bg-emerald-500 text-slate-950 font-extrabold text-[9px]">QUERO COMECAR AGORA</span>
+                                <span class="text-[8px] text-slate-300">Consultoria Online</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 text-[8px] text-emerald-300/90 font-medium">
+                            <span>✓ Planilha no App</span><span>✓ Suporte WhatsApp</span><span>✓ Avaliação Física</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'hamburgueria',
+                title: 'Cardápio Digital & Hamburgueria',
+                category: 'Delivery & Local',
+                url: 'https://vitoria-alves1.github.io/cardapio-hamburgueria/',
+                displayDomain: 'vitoria-alves1.github.io/cardapio-hamburgueria',
+                tag: 'Zero Taxas de App',
+                recommendedPlan: 'Site Institucional / Cardápio Completo',
+                description: 'Cardápio digital interativo pensado para o celular, permitindo que clientes escolham lanches e combos e enviem o pedido direto no WhatsApp sem taxas.',
+                mockup: `
+                    <div class="h-44 bg-gradient-to-br from-stone-950 via-amber-950/40 to-stone-900 p-4 text-white flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span class="font-extrabold text-xs text-amber-400 flex items-center gap-1">🍔 BURGER HOUSE</span>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[8px] font-bold">● Aberto Agora</span>
+                        </div>
+                        <div class="grid grid-cols-12 gap-2 items-center my-auto">
+                            <div class="col-span-7 space-y-1.5">
+                                <h4 class="font-bold text-sm leading-tight text-white">Artesanal na brasa direto na sua casa.</h4>
+                                <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500 text-stone-950 font-extrabold text-[9px]">Ver Cardápio Digital</span>
+                            </div>
+                            <div class="col-span-5 bg-white/5 border border-amber-500/20 rounded-xl p-2 space-y-1">
+                                <div class="text-[8px] font-bold text-amber-300">Combo Duplo Bacon</div>
+                                <div class="text-[10px] font-extrabold text-white">R$ 34,90</div>
+                                <div class="text-[7px] text-emerald-400">+ Pedir no WhatsApp</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'salao',
+                title: 'Salão de Beleza & Estética',
+                category: 'Saúde & Estética',
+                url: 'https://vitoria-alves1.github.io/salao-de-beleza/',
+                displayDomain: 'vitoria-alves1.github.io/salao-de-beleza',
+                tag: 'Vitrine Elegante',
+                recommendedPlan: 'Site Institucional / Cardápio Completo',
+                description: 'Vitrine sofisticada para salões de beleza e studios de estética com catálogo de procedimentos, pacotes especiais e agendamento rápido.',
+                mockup: `
+                    <div class="h-44 bg-gradient-to-br from-rose-950/60 via-[#18131B] to-stone-950 p-4 text-white flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between border-b border-rose-300/15 pb-1.5">
+                            <span class="font-serif italic font-bold text-xs tracking-widest text-rose-300">STUDIO BELEZA</span>
+                            <span class="text-[8px] text-rose-200/70">Cabelo • Unhas • Estética</span>
+                        </div>
+                        <div class="my-auto space-y-2">
+                            <span class="text-[8px] uppercase tracking-widest text-rose-300 font-semibold">Realce sua beleza</span>
+                            <h4 class="font-serif font-bold text-sm leading-snug text-white">Cuidados exclusivos e experiência completa para você se sentir incrível.</h4>
+                            <div class="pt-1">
+                                <span class="px-2.5 py-1 rounded-full bg-rose-400 text-stone-950 font-bold text-[9px]">Agendar Horário</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // 2. ESTADO & CONFIGURAÇÕES SALVAS NO LOCALSTORAGE
+        const STORAGE_KEY = 'vitoria_alves_portfolio_v1';
+        const defaultSettings = {
+            whatsapp: '',
+            prices: {
+                'Landing Page Express': 350,
+                'Site Institucional / Cardápio Completo': 550,
+                'Site + Automação WhatsApp/Promoções': 750
+            },
+            days: {
+                'Landing Page Express': '3 a 5 dias úteis',
+                'Site Institucional / Cardápio Completo': '5 a 7 dias úteis',
+                'Site + Automação WhatsApp/Promoções': '7 a 10 dias úteis'
+            },
+            customPhoto: null
+        };
+
+        let settings = JSON.parse(JSON.stringify(defaultSettings));
+        let selectedSimPlan = 'Site Institucional / Cardápio Completo';
+        let selectedReferenceSite = '';
+
+        function loadSettings() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    settings = {
+                        ...defaultSettings,
+                        ...parsed,
+                        prices: { ...defaultSettings.prices, ...(parsed.prices || {}) }
+                    };
+                }
+            } catch (e) {
+                console.warn('Não foi possível ler localStorage:', e);
+            }
+
+            // Preencher inputs do painel
+            document.getElementById('cfg-whatsapp').value = settings.whatsapp || '';
+            document.getElementById('cfg-price-lp').value = settings.prices['Landing Page Express'];
+            document.getElementById('cfg-price-inst').value = settings.prices['Site Institucional / Cardápio Completo'];
+            document.getElementById('cfg-price-auto').value = settings.prices['Site + Automação WhatsApp/Promoções'];
+
+            // Atualizar valores visíveis nos cards
+            document.getElementById('pkg-lp-display').textContent = settings.prices['Landing Page Express'];
+            document.getElementById('pkg-inst-display').textContent = settings.prices['Site Institucional / Cardápio Completo'];
+            document.getElementById('pkg-auto-display').textContent = settings.prices['Site + Automação WhatsApp/Promoções'];
+
+            // Aplicar foto salva se existir
+            if (settings.customPhoto) {
+                applyProfilePhoto(settings.customPhoto);
+            }
+        }
+
+        function saveSettings() {
+            settings.whatsapp = document.getElementById('cfg-whatsapp').value.trim();
+            settings.prices['Landing Page Express'] = Number(document.getElementById('cfg-price-lp').value) || 350;
+            settings.prices['Site Institucional / Cardápio Completo'] = Number(document.getElementById('cfg-price-inst').value) || 550;
+            settings.prices['Site + Automação WhatsApp/Promoções'] = Number(document.getElementById('cfg-price-auto').value) || 750;
+
+            document.getElementById('pkg-lp-display').textContent = settings.prices['Landing Page Express'];
+            document.getElementById('pkg-inst-display').textContent = settings.prices['Site Institucional / Cardápio Completo'];
+            document.getElementById('pkg-auto-display').textContent = settings.prices['Site + Automação WhatsApp/Promoções'];
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+            } catch (e) {
+                console.warn('Erro ao salvar configurações:', e);
+            }
+            updateSimulator();
+        }
+
+        function resetSettings() {
+            settings = JSON.parse(JSON.stringify(defaultSettings));
+            localStorage.removeItem(STORAGE_KEY);
+            loadSettings();
+            updateSimulator();
+            showToast('Padrão restaurado', 'Os valores originais foram restabelecidos.');
+        }
+
+        // 3. GESTÃO DA FOTO DE PERFIL (Com fallback elegante para foto.jpg ou SVG)
+        function triggerPhotoUpload() {
+            document.getElementById('photo-upload-input').click();
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                settings.customPhoto = dataUrl;
+                applyProfilePhoto(dataUrl);
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+                } catch (err) {
+                    console.warn('Imagem muito grande para localStorage, aplicada na sessão atual.');
+                }
+                showToast('Foto atualizada!', 'Sua nova foto de perfil já está visível no portfólio.');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyProfilePhoto(src) {
+            document.querySelectorAll('[data-profile-img]').forEach(img => {
+                img.src = src;
+            });
+        }
+
+        function handleProfileImgError(img) {
+            // Tenta carregar 'foto.jpg' caso hospedado no GitHub Pages antes de usar avatar elegante
+            if (!img.dataset.triedFallback) {
+                img.dataset.triedFallback = 'true';
+                img.src = 'foto.jpg';
+                return;
+            }
+            const svgAvatar = `data:image/svg+xml;utf8,${encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+                    <defs>
+                        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#121826"/>
+                            <stop offset="100%" stop-color="#0B0F17"/>
+                        </linearGradient>
+                        <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#10B981"/>
+                            <stop offset="100%" stop-color="#6366F1"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="400" height="400" fill="url(#bg)"/>
+                    <circle cx="200" cy="155" r="68" fill="url(#accent)" opacity="0.25"/>
+                    <text x="200" y="175" font-family="sans-serif" font-size="56" font-weight="bold" fill="#10B981" text-anchor="middle">VA</text>
+                    <text x="200" y="275" font-family="sans-serif" font-size="22" font-weight="bold" fill="#F8FAFC" text-anchor="middle">Vitória Alves</text>
+                    <text x="200" y="305" font-family="sans-serif" font-size="14" fill="#94A3B8" text-anchor="middle">Clique em "Trocar Foto"</text>
+                </svg>
+            `)}`;
+            img.src = svgAvatar;
+        }
+
+        // 4. RENDERIZAÇÃO DOS 5 PROJETOS REAIS
+        function renderProjects(filter = 'todos') {
+            const grid = document.getElementById('projects-grid');
+            const list = filter === 'todos' 
+                ? realProjects 
+                : realProjects.filter(p => p.category === filter);
+
+            grid.innerHTML = list.map(project => `
+                <article class="project-card surface-card rounded-3xl overflow-hidden flex flex-col justify-between group hover:border-emerald-500/40 transition-all duration-300">
+                    <div>
+                        <!-- Janela de Navegador -->
+                        <div class="bg-[#0B0F17] pt-3 px-3 border-b border-white/10">
+                            <div class="bg-[#121826] rounded-t-2xl border-t border-x border-white/10 overflow-hidden browser-preview">
+                                <div class="px-3 py-2 bg-[#121826] border-b border-white/5 flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                                    </div>
+                                    <div class="px-2.5 py-0.5 rounded bg-[#0B0F17] text-[10px] text-slate-400 font-mono truncate">
+                                        ${project.displayDomain}
+                                    </div>
+                                    <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-emerald-400 shrink-0" title="Abrir em nova aba">
+                                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                                ${project.mockup}
+                            </div>
+                        </div>
+
+                        <!-- Informações do Projeto -->
+                        <div class="p-6">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 text-xs font-semibold">
+                                    ${project.category}
+                                </span>
+                                <span class="text-xs font-semibold text-emerald-400">
+                                    ${project.tag}
+                                </span>
+                            </div>
+
+                            <h3 class="font-display font-bold text-xl text-white mb-2 group-hover:text-emerald-300 transition-colors">
+                                ${project.title}
+                            </h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                ${project.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Ação do Card -->
+                    <div class="px-6 pb-6 pt-2 flex flex-col sm:flex-row gap-2.5">
+                        <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-600/15">
+                            <span>Abrir Site ao Vivo</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                        <button type="button" onclick="wantSimilarSite('${project.title}', '${project.recommendedPlan}')" class="flex-1 py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 hover:text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5">
+                            <span>Quero nesse estilo</span>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Filtro por Categoria
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-emerald-600', 'text-white', 'font-semibold');
+                    b.classList.add('text-slate-400', 'font-medium');
+                });
+                btn.classList.add('bg-emerald-600', 'text-white', 'font-semibold');
+                btn.classList.remove('text-slate-400', 'font-medium');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        // 5. INTEGRAÇÃO ENTRE PROJETOS, AUTOMAÇÕES, PLANOS E SIMULADOR
+        function wantSimilarSite(siteTitle, planName) {
+            selectedReferenceSite = siteTitle;
+            const badge = document.getElementById('reference-badge');
+            badge.textContent = `Estilo escolhido: ${siteTitle}`;
+            badge.classList.remove('hidden');
+
+            setSimPlan(planName);
+            document.getElementById('simulador-box').scrollIntoView({ behavior: 'smooth' });
+            showToast('Modelo selecionado!', `Orçamento pré-preenchido com base em "${siteTitle}".`);
+        }
+
+        function choosePlan(planName) {
+            setSimPlan(planName);
+            document.getElementById('simulador-box').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectAddonAndScroll(addonValue) {
+            document.querySelectorAll('.sim-addon').forEach(cb => {
+                if (cb.value === addonValue) {
+                    cb.checked = true;
+                }
+            });
+            updateSimulator();
+            document.getElementById('simulador-box').scrollIntoView({ behavior: 'smooth' });
+            showToast('Automação adicionada!', `${addonValue} incluída na sua simulação.`);
+        }
+
+        function setSimPlan(planName) {
+            selectedSimPlan = planName;
+            document.querySelectorAll('.sim-plan-btn').forEach(btn => {
+                if (btn.dataset.plan === planName) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-500/10');
+                    btn.classList.remove('border-white/10', 'bg-[#0B0F17]');
+                } else {
+                    btn.classList.remove('border-emerald-500', 'bg-emerald-500/10');
+                    btn.classList.add('border-white/10', 'bg-[#0B0F17]');
+                }
+            });
+            updateSimulator();
+        }
+
+        function updateSimulator() {
+            let total = settings.prices[selectedSimPlan] || 550;
+            const addons = [];
+
+            document.querySelectorAll('.sim-addon:checked').forEach(cb => {
+                total += Number(cb.dataset.price || 0);
+                addons.push(cb.value);
+            });
+
+            const clientName = document.getElementById('sim-client-name').value.trim();
+            const clientNiche = document.getElementById('sim-client-niche').value.trim();
+
+            document.getElementById('sim-summary-plan').textContent = selectedSimPlan;
+            document.getElementById('sim-summary-days').textContent = settings.days[selectedSimPlan] || '5 a 7 dias úteis';
+            document.getElementById('sim-summary-total').textContent = total.toLocaleString('pt-BR');
+
+            // Montar mensagem persuasiva pronta para o WhatsApp da Vitória
+            const saudacao = clientName ? `Olá Vitória! Meu nome é *${clientName}*` : `Olá Vitória!`;
+            const nichoTxt = clientNiche ? ` (${clientNiche})` : ``;
+            const refTxt = selectedReferenceSite ? `\n*Inspiração:* ${selectedReferenceSite}` : ``;
+            const extrasTxt = addons.length > 0 ? `\n*Extras:* ${addons.join(', ')}` : ``;
+
+            const msg = `${saudacao}${nichoTxt} e vi seu portfólio!\n\n` +
+                `Tenho interesse em:\n` +
+                `*Plano:* ${selectedSimPlan}${refTxt}${extrasTxt}\n` +
+                `*Estimativa:* R$ ${total.toLocaleString('pt-BR')}\n\n` +
+                `Podemos conversar para dar início ao meu projeto?`;
+
+            document.getElementById('sim-message-box').value = msg;
+        }
+
+        function copySimMessage() {
+            const box = document.getElementById('sim-message-box');
+            box.select();
+            box.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Mensagem copiada!', 'Agora é só colar no WhatsApp.');
+            } catch (e) {
+                showToast('Atenção', 'Selecione o texto e pressione Ctrl+C.');
+            }
+        }
+
+        function openWhatsAppWithText(text) {
+            const cleanPhone = (settings.whatsapp || '').replace(/\D/g, '');
+            const encoded = encodeURIComponent(text);
+
+            if (cleanPhone.length >= 10) {
+                window.open(`https://wa.me/${cleanPhone}?text=${encoded}`, '_blank', 'noopener,noreferrer');
+            } else {
+                // Caso a Vitória ainda não tenha configurado o número dela, abre o painel ou WhatsApp genérico
+                window.open(`https://api.whatsapp.com/send?text=${encoded}`, '_blank', 'noopener,noreferrer');
+                showToast('Dica para Vitória', 'Clique em "Configurar Meu WhatsApp" no topo para vincular seu número direto!');
+            }
+        }
+
+        function sendSimToWhatsApp() {
+            const text = document.getElementById('sim-message-box').value;
+            openWhatsAppWithText(text);
+        }
+
+        function quickWhatsAppHeader(e) {
+            if (e) e.preventDefault();
+            const text = `Olá Vitória! Vi seu portfólio de sites e automações e gostaria de pedir um orçamento.`;
+            openWhatsAppWithText(text);
+        }
+
+        // 6. PAINEL LATERAL & TOAST
+        function toggleConfigDrawer() {
+            const drawer = document.getElementById('config-drawer');
+            const overlay = document.getElementById('config-overlay');
+            const isHidden = drawer.classList.contains('translate-x-full');
+
+            if (isHidden) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+                drawer.classList.remove('translate-x-full');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        let toastTimer;
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3800);
+        }
+
+        // Inicialização
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year-display').textContent = new Date().getFullYear();
+            loadSettings();
+            renderProjects('todos');
+            updateSimulator();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

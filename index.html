@@ -3,28 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vitória Alves | Criação de Sites Profissionais & Automações</title>
-  <meta name="description" content="Portfólio de Vitória Alves — Desenvolvimento de sites profissionais de alta conversão e automações inteligentes para WhatsApp e grupos de promoções." />
+  <title>Vitória Alves | Desenvolvimento Web & Automações Empresariais</title>
+  <meta name="description" content="Portfólio profissional de Vitória Alves — Desenvolvimento de sites responsivos, landing pages institucionais e automações de atendimento para empresas." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
           },
           colors: {
-            brand: {
-              50: '#f5f3ff',
-              100: '#ede9fe',
-              200: '#ddd6fe',
-              500: '#8b5cf6',
-              600: '#7c3aed',
-              700: '#6d28d9',
-              900: '#4c1d95',
+            navy: {
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+            },
+            accent: {
+              600: '#1d4ed8',
+              700: '#1e40af',
+              50: '#eff6ff',
             }
           }
         }
@@ -33,116 +35,193 @@
   </script>
   <style>
     body {
-      background-color: #09090b;
-      color: #fafafa;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
     }
-    .glass {
-      background: rgba(24, 24, 27, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
     }
-    .gradient-text {
-      background: linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 50%, #38bdf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .preview-scale-wrap {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+    .preview-scale-wrap iframe {
+      width: 1280px;
+      height: 820px;
+      border: 0;
+      transform: scale(0.285);
+      transform-origin: top left;
+      pointer-events: none;
+    }
+    @media (max-width: 640px) {
+      .preview-scale-wrap iframe {
+        transform: scale(0.265);
+      }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-violet-600 selection:text-white">
+<body class="selection:bg-blue-700 selection:text-white">
+
+  <!-- Barra Institucional Superior -->
+  <div class="bg-slate-900 text-slate-300 text-xs py-2.5 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>Desenvolvimento Web &amp; Automações • Atendimento Nacional (São Paulo - SP)</span>
+      </div>
+      <div class="hidden md:flex items-center gap-4 text-slate-400">
+        <a href="mailto:vgoncalvesalves0@gmail.com" class="hover:text-white transition">vgoncalvesalves0@gmail.com</a>
+        <span>•</span>
+        <a href="https://github.com/Vitoria-alves1" target="_blank" rel="noopener" class="hover:text-white transition">github.com/Vitoria-alves1</a>
+        <span>•</span>
+        <span>(18) 99119-5571</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Navbar -->
-  <header class="fixed top-0 inset-x-0 z-50 glass border-b border-zinc-800/80">
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight">
-        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-sky-500 flex items-center justify-center text-white text-sm font-bold">VA</span>
-        <span>Vitória <span class="text-violet-400">Alves</span></span>
+      <a href="#" class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-lg bg-slate-900 text-white font-display font-extrabold text-sm flex items-center justify-center tracking-tight">VA</span>
+        <div class="leading-tight">
+          <span class="block font-display font-bold text-base text-slate-900">Vitória Alves</span>
+          <span class="block text-[11px] font-medium text-slate-500">Desenvolvimento Web &amp; Sistemas</span>
+        </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
-        <a href="#projetos" class="hover:text-white transition">Sites Prontos</a>
-        <a href="#automacoes" class="hover:text-white transition">Automações</a>
-        <a href="#pacotes" class="hover:text-white transition">Valores</a>
-        <a href="#simulador" class="hover:text-white transition">Simular Orçamento</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#projetos" class="hover:text-slate-900 transition">Projetos Publicados</a>
+        <a href="#processo" class="hover:text-slate-900 transition">Como Trabalho</a>
+        <a href="#automacoes" class="hover:text-slate-900 transition">Automações</a>
+        <a href="#pacotes" class="hover:text-slate-900 transition">Investimento</a>
+        <a href="#simulador" class="hover:text-slate-900 transition">Orçamento</a>
       </nav>
 
-      <a href="https://wa.me/5518991195571?text=Oi%20Vit%C3%B3ria!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20saber%20mais%20sobre%20sites%20e%20automa%C3%A7%C3%B5es." target="_blank" rel="noopener"
-         class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20">
-        <span>WhatsApp</span>
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 005.74 1.46h.01c6.58 0 11.91-5.33 11.91-11.9 0-3.18-1.24-6.17-3.47-8.42zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
-      </a>
+      <div class="flex items-center gap-2.5">
+        <a href="https://wa.me/5518991195571?text=Ol%C3%A1%20Vit%C3%B3ria%2C%20acessei%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm transition">
+          <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 005.74 1.46h.01c6.58 0 11.91-5.33 11.91-11.9 0-3.18-1.24-6.17-3.47-8.42zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+          <span>Contato Direto</span>
+        </a>
+        <button id="mobile-menu-btn" aria-label="Abrir Menu" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-3 text-sm font-medium text-slate-700">
+      <a href="#projetos" class="block py-1">Projetos Publicados</a>
+      <a href="#processo" class="block py-1">Como Trabalho</a>
+      <a href="#automacoes" class="block py-1">Automações</a>
+      <a href="#pacotes" class="block py-1">Investimento</a>
+      <a href="#simulador" class="block py-1">Simular Orçamento</a>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
-    <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[540px] h-[340px] bg-violet-600/20 blur-[130px] rounded-full pointer-events-none"></div>
+  <section class="bg-white border-b border-slate-200 pt-14 pb-20 sm:pt-20 sm:pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        
-        <!-- Left Text -->
-        <div class="lg:col-span-7 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-semibold mb-6">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Agenda aberta para novos projetos
+        <!-- Texto Principal -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold mb-6">
+            Formação Técnica SENAI • Desenvolvimento Web &amp; Automação
           </div>
 
-          <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.12] mb-5">
-            Sites profissionais e <span class="gradient-text">automações</span> que trazem clientes todos os dias.
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-[1.15] mb-5">
+            Sites profissionais e automações desenvolvidos com clareza, prazo e código próprio.
           </h1>
 
-          <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
-            Oi, eu sou a <strong class="text-white">Vitória Alves</strong>. Desenvolvo sites rápidos, modernos e pensados para celular — além de robôs e automações para grupos de promoções e atendimento no WhatsApp.
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+            Olá, sou <strong class="text-slate-900 font-semibold">Vitória Alves</strong>. Projeto e desenvolvo sites responsivos para empresas, profissionais liberais e comércios locais, além de fluxos automatizados para atendimento no WhatsApp e gestão de ofertas.
           </p>
 
-          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
-            <a href="#projetos" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-sm transition shadow-lg shadow-violet-600/25 text-center">
-              Ver Meus Sites Prontos
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <a href="#projetos" class="px-6 py-3.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm text-center transition shadow-sm">
+              Explorar Projetos no Ar
             </a>
-            <a href="#simulador" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold text-sm transition text-center">
-              Simular Meu Orçamento
+            <a href="#processo" class="px-6 py-3.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-semibold text-sm text-center transition">
+              Entender Processo e Garantias
             </a>
           </div>
 
-          <div class="mt-9 pt-7 border-t border-zinc-800/80 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+          <!-- Pilares de Confiança -->
+          <div class="mt-10 pt-8 border-t border-slate-200 grid grid-cols-3 gap-4 sm:gap-6">
             <div>
-              <p class="text-xl sm:text-2xl font-extrabold text-white">100%</p>
-              <p class="text-xs text-zinc-400">Adaptado p/ Celular</p>
+              <p class="text-lg sm:text-2xl font-extrabold text-slate-900">Código Próprio</p>
+              <p class="text-xs text-slate-500 mt-0.5">Sem dependência de plataformas travadas</p>
             </div>
             <div>
-              <p class="text-xl sm:text-2xl font-extrabold text-white">3 a 7 dias</p>
-              <p class="text-xs text-zinc-400">Entrega Rápida</p>
+              <p class="text-lg sm:text-2xl font-extrabold text-slate-900">3 a 8 dias</p>
+              <p class="text-xs text-slate-500 mt-0.5">Acompanhamento por link de teste</p>
             </div>
             <div>
-              <p class="text-xl sm:text-2xl font-extrabold text-white">SENAI</p>
-              <p class="text-xs text-zinc-400">Formação Técnica</p>
+              <p class="text-lg sm:text-2xl font-extrabold text-slate-900">Pagamento 50/50</p>
+              <p class="text-xs text-slate-500 mt-0.5">Entrada + saldo após aprovação</p>
             </div>
           </div>
         </div>
 
-        <!-- Right Profile Card -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-sm">
-            <div class="absolute -inset-1 bg-gradient-to-tr from-violet-600 via-sky-500 to-emerald-400 rounded-3xl blur opacity-30"></div>
-            <div class="relative glass rounded-3xl p-5 border border-zinc-800">
-              <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-zinc-900 relative">
+        <!-- Cartão de Identidade Profissional -->
+        <div class="lg:col-span-5">
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center gap-4 pb-5 border-b border-slate-200">
+              <div class="w-20 h-20 rounded-xl overflow-hidden bg-slate-900 flex-shrink-0 border border-slate-300">
                 <img src="foto.jpg" alt="Vitória Alves"
                      onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';"
                      class="w-full h-full object-cover object-top" />
-                <div id="avatar-fallback" style="display:none;" class="w-full h-full bg-gradient-to-br from-violet-700 to-zinc-900 items-center justify-center flex-col">
-                  <span class="text-5xl font-extrabold text-white">VA</span>
-                  <span class="text-xs text-violet-200 mt-2">Vitória Alves</span>
+                <div id="avatar-fallback" style="display:none;" class="w-full h-full bg-slate-900 items-center justify-center text-white font-display font-bold text-xl">
+                  VA
                 </div>
-                <div class="absolute bottom-3 inset-x-3 glass rounded-xl p-3 flex items-center justify-between">
-                  <div>
-                    <p class="font-bold text-sm text-white">Vitória Alves</p>
-                    <p class="text-xs text-zinc-300">Web Designer & Automações</p>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-500/30">
-                    Online
-                  </span>
-                </div>
+              </div>
+              <div>
+                <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200 mb-1">
+                  Perfil Verificado
+                </span>
+                <h2 class="text-lg font-bold text-slate-900">Vitória Alves</h2>
+                <p class="text-xs text-slate-600">Desenvolvedora Web &amp; Automações</p>
+                <p class="text-xs text-slate-500 mt-0.5">São Paulo, SP • Atendimento Nacional</p>
+              </div>
+            </div>
+
+            <div class="py-4 space-y-3 text-xs text-slate-600">
+              <div class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-blue-700 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span><strong>Formação Técnica (SENAI):</strong> Desenvolvimento de interfaces responsivas, lógica de programação e integração de sistemas.</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-blue-700 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span><strong>Transparência na Entrega:</strong> O cliente recebe o link ativo para testar no celular e computador antes de finalizar o pagamento.</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-blue-700 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span><strong>Propriedade Total:</strong> Todos os arquivos e acessos ficam registrados em nome do cliente, sem taxas ocultas de manutenção.</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <a href="https://github.com/Vitoria-alves1" target="_blank" rel="noopener" class="font-semibold text-slate-700 hover:text-blue-700 flex items-center gap-1.5">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                  github.com/Vitoria-alves1
+                </a>
+                <a href="https://wa.me/5518991195571" target="_blank" rel="noopener" class="font-semibold text-blue-700 hover:text-blue-800">
+                  (18) 99119-5571 →
+                </a>
+              </div>
+              <div>
+                <a href="mailto:vgoncalvesalves0@gmail.com" class="text-slate-500 hover:text-slate-900 flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  vgoncalvesalves0@gmail.com
+                </a>
               </div>
             </div>
           </div>
@@ -153,16 +232,14 @@
   </section>
 
   <!-- Projetos Reais Section -->
-  <section id="projetos" class="py-20 border-t border-zinc-900 bg-zinc-950/60">
+  <section id="projetos" class="py-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-        <div>
-          <span class="text-violet-400 font-bold text-xs uppercase tracking-wider">Portfólio Real</span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold mt-1">Sites que eu já criei e estão no ar</h2>
-          <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl">
-            Clique para abrir cada projeto no seu celular ou visualizar ao vivo aqui mesmo. Posso adaptar qualquer um desses modelos para o seu negócio em poucos dias.
-          </p>
-        </div>
+      <div class="max-w-2xl mb-12">
+        <span class="text-blue-700 font-bold text-xs uppercase tracking-wider">Demonstrações Publicadas</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Projetos reais hospedados e funcionais</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          Todos os projetos abaixo estão publicados online e podem ser navegados livremente. Cada estrutura pode ser adaptada com a identidade visual, textos e funcionalidades do seu negócio.
+        </p>
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
@@ -171,71 +248,126 @@
     </div>
   </section>
 
-  <!-- Automações Section -->
-  <section id="automacoes" class="py-20 border-t border-zinc-900">
+  <!-- Processo de Trabalho e Segurança -->
+  <section id="processo" class="py-20 bg-white border-y border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="max-w-2xl mb-12">
-        <span class="text-sky-400 font-bold text-xs uppercase tracking-wider">Mais Produtividade & Vendas</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold mt-1">Automações sob medida</h2>
-        <p class="text-zinc-400 text-sm sm:text-base mt-2">
-          Elimine tarefas manuais repetitivas e faça seu negócio responder e postar no automático 24 horas por dia.
+        <span class="text-blue-700 font-bold text-xs uppercase tracking-wider">Metodologia e Segurança</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Como funciona a contratação do início ao fim</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          Um fluxo claro em quatro etapas para você acompanhar a evolução do projeto sem surpresas.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="text-xs font-bold text-blue-700 tracking-wider">ETAPA 01</span>
+          <h3 class="font-bold text-base text-slate-900 mt-2 mb-2">Alinhamento e Escopo</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Definimos por escrito o objetivo do site ou automação, referências visuais, prazo exato de entrega e valor fechado antes de iniciar.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="text-xs font-bold text-blue-700 tracking-wider">ETAPA 02</span>
+          <h3 class="font-bold text-base text-slate-900 mt-2 mb-2">Entrada de 50% e Início</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Com o sinal de 50% confirmado, inicio o desenvolvimento da estrutura, identidade visual e adaptações para dispositivos móveis.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="text-xs font-bold text-blue-700 tracking-wider">ETAPA 03</span>
+          <h3 class="font-bold text-base text-slate-900 mt-2 mb-2">Link de Homologação</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Você recebe um link privado para testar o projeto funcionando no seu celular e solicitar ajustes de texto, cores ou imagens.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="text-xs font-bold text-blue-700 tracking-wider">ETAPA 04</span>
+          <h3 class="font-bold text-base text-slate-900 mt-2 mb-2">Publicação e Entrega</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Após sua aprovação e quitação dos 50% restantes, publico o site no endereço final e entrego os arquivos e instruções de uso.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Automações Section -->
+  <section id="automacoes" class="py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-12">
+        <span class="text-blue-700 font-bold text-xs uppercase tracking-wider">Automação de Processos</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Fluxos automatizados para WhatsApp e operação</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          Soluções práticas para reduzir trabalho manual na triagem de clientes, envio de ofertas e organização de contatos.
         </p>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="glass rounded-2xl p-6 hover:border-violet-500/40 transition flex flex-col justify-between">
+        <div class="bg-white rounded-xl p-6 border border-slate-200 hover:border-blue-300 transition flex flex-col justify-between">
           <div>
-            <div class="w-11 h-11 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center font-bold text-xl mb-4">🔥</div>
-            <h3 class="font-bold text-lg text-white mb-2">Grupo de Promoções</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">
-              Captura ofertas automaticamente, converte com o seu link de afiliado, formata a mensagem com desconto e dispara nos seus grupos de WhatsApp ou Telegram.
+            <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 mb-2">Disparo em Grupos de Ofertas</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Captura promoções, converte links de afiliado automaticamente, padroniza o texto com desconto e envia nos grupos de WhatsApp ou Telegram.
             </p>
           </div>
-          <a href="https://wa.me/5518991195571?text=Oi%20Vit%C3%B3ria!%20Quero%20saber%20como%20funciona%20a%20automa%C3%A7%C3%A3o%20para%20grupo%20de%20promo%C3%A7%C3%B5es." target="_blank" rel="noopener"
-             class="mt-5 inline-flex items-center text-xs font-bold text-violet-400 hover:text-violet-300">
-            Quero essa automação →
+          <a href="https://wa.me/5518991195571?text=Ol%C3%A1%20Vit%C3%B3ria%2C%20gostaria%20de%20entender%20como%20funciona%20a%20automa%C3%A7%C3%A3o%20para%20grupos%20de%20ofertas." target="_blank" rel="noopener"
+             class="mt-5 inline-flex items-center text-xs font-semibold text-blue-700 hover:text-blue-800">
+            Solicitar demonstração →
           </a>
         </div>
 
-        <div class="glass rounded-2xl p-6 hover:border-emerald-500/40 transition flex flex-col justify-between">
+        <div class="bg-white rounded-xl p-6 border border-slate-200 hover:border-blue-300 transition flex flex-col justify-between">
           <div>
-            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-bold text-xl mb-4">💬</div>
-            <h3 class="font-bold text-lg text-white mb-2">Triagem no WhatsApp</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">
-              Atendimento inicial imediato que envia catálogo, tabela de preços, endereço e qualifica o cliente antes de passar para você fechar a venda.
+            <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 mb-2">Triagem Inicial no WhatsApp</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Recepciona o contato imediatamente com catálogo, tabela de serviços, localização e perguntas de qualificação antes do atendimento humano.
             </p>
           </div>
-          <a href="https://wa.me/5518991195571?text=Oi%20Vit%C3%B3ria!%20Tenho%20interesse%20em%20automa%C3%A7%C3%A3o%20de%20atendimento%20no%20WhatsApp." target="_blank" rel="noopener"
-             class="mt-5 inline-flex items-center text-xs font-bold text-emerald-400 hover:text-emerald-300">
-            Quero essa automação →
+          <a href="https://wa.me/5518991195571?text=Ol%C3%A1%20Vit%C3%B3ria%2C%20tenho%20interesse%20em%20automa%C3%A7%C3%A3o%20de%20triagem%20no%20WhatsApp." target="_blank" rel="noopener"
+             class="mt-5 inline-flex items-center text-xs font-semibold text-blue-700 hover:text-blue-800">
+            Solicitar demonstração →
           </a>
         </div>
 
-        <div class="glass rounded-2xl p-6 hover:border-sky-500/40 transition flex flex-col justify-between">
+        <div class="bg-white rounded-xl p-6 border border-slate-200 hover:border-blue-300 transition flex flex-col justify-between">
           <div>
-            <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center font-bold text-xl mb-4">📅</div>
-            <h3 class="font-bold text-lg text-white mb-2">Lembrete de Horários</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">
-              Ideal para clínicas, salões e personal trainers: envia confirmação automática para os clientes do dia e reduz faltas de última hora.
+            <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 mb-2">Confirmação de Agendamentos</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Indicado para clínicas, consultórios e prestadores de serviço: envia lembretes programados e reduz ausências sem aviso prévio.
             </p>
           </div>
-          <a href="https://wa.me/5518991195571?text=Oi%20Vit%C3%B3ria!%20Quero%20saber%20sobre%20automa%C3%A7%C3%A3o%20de%20lembretes%20e%20agendamento." target="_blank" rel="noopener"
-             class="mt-5 inline-flex items-center text-xs font-bold text-sky-400 hover:text-sky-300">
-            Quero essa automação →
+          <a href="https://wa.me/5518991195571?text=Ol%C3%A1%20Vit%C3%B3ria%2C%20quero%20saber%20sobre%20automa%C3%A7%C3%A3o%20de%20lembretes%20e%20agendamento." target="_blank" rel="noopener"
+             class="mt-5 inline-flex items-center text-xs font-semibold text-blue-700 hover:text-blue-800">
+            Solicitar demonstração →
           </a>
         </div>
 
-        <div class="glass rounded-2xl p-6 hover:border-amber-500/40 transition flex flex-col justify-between">
+        <div class="bg-white rounded-xl p-6 border border-slate-200 hover:border-blue-300 transition flex flex-col justify-between">
           <div>
-            <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center font-bold text-xl mb-4">📊</div>
-            <h3 class="font-bold text-lg text-white mb-2">Leads direto na Planilha</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">
-              Todo contato que preenche o formulário do seu site cai na hora no seu WhatsApp e fica salvo automaticamente numa planilha organizada.
+            <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 mb-2">Integração Site e Planilha</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Registra automaticamente os dados preenchidos no formulário do site em uma planilha estruturada e notifica sua equipe no WhatsApp.
             </p>
           </div>
-          <a href="https://wa.me/5518991195571?text=Oi%20Vit%C3%B3ria!%20Quero%20integrar%20os%20leads%20do%20meu%20site%20com%20WhatsApp%20e%20planilha." target="_blank" rel="noopener"
-             class="mt-5 inline-flex items-center text-xs font-bold text-amber-400 hover:text-amber-300">
-            Quero essa automação →
+          <a href="https://wa.me/5518991195571?text=Ol%C3%A1%20Vit%C3%B3ria%2C%20quero%20integrar%20os%20formul%C3%A1rios%20do%20meu%20site%20com%20planilha%20e%20WhatsApp." target="_blank" rel="noopener"
+             class="mt-5 inline-flex items-center text-xs font-semibold text-blue-700 hover:text-blue-800">
+            Solicitar demonstração →
           </a>
         </div>
       </div>
@@ -243,86 +375,86 @@
   </section>
 
   <!-- Pacotes e Valores -->
-  <section id="pacotes" class="py-20 border-t border-zinc-900 bg-zinc-950/60">
+  <section id="pacotes" class="py-20 bg-white border-t border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="text-violet-400 font-bold text-xs uppercase tracking-wider">Investimento Transparente</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold mt-1">Escolha o formato ideal para começar</h2>
-        <p class="text-zinc-400 text-sm sm:text-base mt-2">
-          Sem mensalidades escondidas. Você paga pelo desenvolvimento e o projeto é 100% seu.
+      <div class="max-w-2xl mb-14">
+        <span class="text-blue-700 font-bold text-xs uppercase tracking-wider">Tabela de Referência</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Planos de Desenvolvimento</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          Pagamento único pelo desenvolvimento, sem mensalidades obrigatórias. O código-fonte e os acessos pertencem integralmente ao cliente.
         </p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
         <!-- Plano 1 -->
-        <div class="glass rounded-3xl p-7 flex flex-col justify-between">
+        <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200 flex flex-col justify-between">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Essencial</span>
-            <h3 class="text-xl font-extrabold text-white mt-1">Landing Page / Cardápio</h3>
-            <p class="text-sm text-zinc-400 mt-2">Página única rápida para converter visitantes do Instagram e Google em mensagens no WhatsApp.</p>
-            <div class="my-6">
-              <span class="text-sm text-zinc-400">a partir de</span>
-              <p class="text-4xl font-extrabold text-white">R$ 390</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Essencial</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-1">Landing Page / Cardápio Digital</h3>
+            <p class="text-sm text-slate-600 mt-2">Página única estruturada para apresentar serviços, localização e direcionar clientes para o WhatsApp.</p>
+            <div class="my-6 pb-6 border-b border-slate-200">
+              <span class="text-xs text-slate-500">A partir de</span>
+              <p class="text-3xl font-extrabold text-slate-900">R$ 390</p>
             </div>
-            <ul class="space-y-3 text-sm text-zinc-300">
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Design exclusivo para celular e PC</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Botões diretos para seu WhatsApp</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Mapa de localização e horários</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Hospedagem gratuita configurada</li>
+            <ul class="space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><span class="text-blue-700 font-bold">—</span> Layout responsivo para celular e computador</li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-700 font-bold">—</span> Botões de contato direto com mensagem pronta</li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-700 font-bold">—</span> Integração com mapa e horários de atendimento</li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-700 font-bold">—</span> Configuração de hospedagem gratuita</li>
             </ul>
           </div>
-          <a href="https://wa.me/5518991195571?text=Oi%20Vit%C3%B3ria!%20Tenho%20interesse%20no%20pacote%20Landing%20Page%20%2F%20Card%C3%A1pio%20(R%24%20390)." target="_blank" rel="noopener"
-             class="mt-8 w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm text-center transition">
-            Solicitar Este Modelo
+          <a href="https://wa.me/5518991195571?text=Ol%C3%A1%20Vit%C3%B3ria%2C%20tenho%20interesse%20no%20pacote%20Landing%20Page%20%2F%20Card%C3%A1pio%20Digital%20(R%24%20390)." target="_blank" rel="noopener"
+             class="mt-8 w-full py-3 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-900 font-semibold text-sm text-center transition">
+            Solicitar Orçamento
           </a>
         </div>
 
-        <!-- Plano 2 (Destaque) -->
-        <div class="relative rounded-3xl p-7 bg-gradient-to-b from-violet-950/80 to-zinc-900 border-2 border-violet-500 flex flex-col justify-between shadow-2xl shadow-violet-600/15">
-          <div class="absolute -top-3.5 right-6 px-3 py-1 rounded-full bg-violet-600 text-white text-[11px] font-extrabold uppercase tracking-wider">
-            Mais Pedido
+        <!-- Plano 2 -->
+        <div class="relative bg-white rounded-2xl p-7 border-2 border-blue-700 flex flex-col justify-between shadow-md">
+          <div class="absolute -top-3 right-6 px-3 py-0.5 rounded bg-blue-700 text-white text-[11px] font-bold uppercase tracking-wider">
+            Mais Contratado
           </div>
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-violet-300">Completo</span>
-            <h3 class="text-xl font-extrabold text-white mt-1">Site Profissional Sob Medida</h3>
-            <p class="text-sm text-zinc-300 mt-2">Ideal para clínicas, escritórios, salões e empresas que querem passar autoridade máxima.</p>
-            <div class="my-6">
-              <span class="text-sm text-zinc-300">a partir de</span>
-              <p class="text-4xl font-extrabold text-white">R$ 690</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Institucional Completo</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-1">Site Profissional Sob Medida</h3>
+            <p class="text-sm text-slate-600 mt-2">Indicado para escritórios, clínicas, consultorias e empresas que buscam posicionamento sólido.</p>
+            <div class="my-6 pb-6 border-b border-slate-200">
+              <span class="text-xs text-slate-500">A partir de</span>
+              <p class="text-3xl font-extrabold text-slate-900">R$ 690</p>
             </div>
-            <ul class="space-y-3 text-sm text-zinc-200">
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Tudo do pacote Essencial</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Múltiplas seções, galeria e depoimentos</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Otimização básica para buscas no Google</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Formulário de contato inteligente</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Suporte para ajustes pós-entrega</li>
+            <ul class="space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><span class="text-blue-700 font-bold">—</span> Todos os recursos do pacote Essencial</li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-700 font-bold">—</span> Múltiplas seções, ferramentas interativas e FAQ</li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-700 font-bold">—</span> Estruturação técnica para buscas no Google (SEO)</li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-700 font-bold">—</span> Formulário de triagem e captação de contatos</li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-700 font-bold">—</span> 15 dias de suporte técnico para ajustes pós-entrega</li>
             </ul>
           </div>
-          <a href="https://wa.me/5518991195571?text=Oi%20Vit%C3%B3ria!%20Tenho%20interesse%20no%20Site%20Profissional%20Sob%20Medida%20(R%24%20690)." target="_blank" rel="noopener"
-             class="mt-8 w-full py-3.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-sm text-center transition shadow-lg shadow-violet-600/30">
-            Quero o Site Completo
+          <a href="https://wa.me/5518991195571?text=Ol%C3%A1%20Vit%C3%B3ria%2C%20tenho%20interesse%20no%20Site%20Profissional%20Sob%20Medida%20(R%24%20690)." target="_blank" rel="noopener"
+             class="mt-8 w-full py-3.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm text-center transition">
+            Solicitar Site Completo
           </a>
         </div>
 
         <!-- Plano 3 -->
-        <div class="glass rounded-3xl p-7 flex flex-col justify-between">
+        <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200 flex flex-col justify-between">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Automático</span>
-            <h3 class="text-xl font-extrabold text-white mt-1">Automação WhatsApp / Ofertas</h3>
-            <p class="text-sm text-zinc-400 mt-2">Para grupos de promoções, afiliados e empresas que querem automatizar disparos e atendimento.</p>
-            <div class="my-6">
-              <span class="text-sm text-zinc-400">a partir de</span>
-              <p class="text-4xl font-extrabold text-white">R$ 450</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Operacional</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-1">Automação WhatsApp / Ofertas</h3>
+            <p class="text-sm text-slate-600 mt-2">Para grupos de promoções, operações de afiliados e atendimento automatizado no WhatsApp.</p>
+            <div class="my-6 pb-6 border-b border-slate-200">
+              <span class="text-xs text-slate-500">A partir de</span>
+              <p class="text-3xl font-extrabold text-slate-900">R$ 450</p>
             </div>
-            <ul class="space-y-3 text-sm text-zinc-300">
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Fluxo automatizado sob medida</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Formatação automática de links/ofertas</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Integração com WhatsApp / Telegram</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Treinamento rápido de como usar</li>
+            <ul class="space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><span class="text-blue-700 font-bold">—</span> Mapeamento e configuração do fluxo sob medida</li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-700 font-bold">—</span> Conversão e padronização automática de links</li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-700 font-bold">—</span> Integração com WhatsApp ou Telegram</li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-700 font-bold">—</span> Guia prático de operação e acompanhamento</li>
             </ul>
           </div>
-          <a href="https://wa.me/5518991195571?text=Oi%20Vit%C3%B3ria!%20Tenho%20interesse%20no%20pacote%20de%20Automa%C3%A7%C3%A3o%20WhatsApp%20%2F%20Ofertas%20(R%24%20450)." target="_blank" rel="noopener"
-             class="mt-8 w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm text-center transition">
+          <a href="https://wa.me/5518991195571?text=Ol%C3%A1%20Vit%C3%B3ria%2C%20tenho%20interesse%20no%20pacote%20de%20Automa%C3%A7%C3%A3o%20WhatsApp%20%2F%20Ofertas%20(R%24%20450)." target="_blank" rel="noopener"
+             class="mt-8 w-full py-3 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-900 font-semibold text-sm text-center transition">
             Solicitar Automação
           </a>
         </div>
@@ -331,99 +463,99 @@
   </section>
 
   <!-- Simulador de Orçamento -->
-  <section id="simulador" class="py-20 border-t border-zinc-900">
+  <section id="simulador" class="py-20 border-t border-slate-200">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <div class="glass rounded-3xl p-6 sm:p-10 border border-zinc-800">
+      <div class="bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm">
         <div class="mb-8">
-          <span class="text-emerald-400 font-bold text-xs uppercase tracking-wider">Orçamento Instantâneo</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Monte seu projeto e veja o valor na hora</h2>
-          <p class="text-zinc-400 text-sm mt-1">Selecione o que você precisa e envie a proposta pronta para o meu WhatsApp.</p>
+          <span class="text-blue-700 font-bold text-xs uppercase tracking-wider">Estimativa de Projeto</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Simulador de Orçamento</h2>
+          <p class="text-slate-600 text-sm mt-1">Selecione o escopo desejado para calcular o prazo médio e o investimento estimado.</p>
         </div>
 
         <div class="grid md:grid-cols-12 gap-8">
           <div class="md:col-span-7 space-y-6">
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">1. Escolha o serviço principal</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">1. Serviço Principal</label>
               <div class="space-y-2.5" id="service-options">
-                <label class="flex items-center justify-between p-3.5 rounded-xl border border-violet-500 bg-violet-500/10 cursor-pointer transition service-card">
+                <label class="flex items-center justify-between p-3.5 rounded-lg border border-blue-600 bg-blue-50/50 cursor-pointer transition service-card">
                   <div class="flex items-center gap-3">
-                    <input type="radio" name="service" value="390" data-name="Landing Page / Cardápio Digital" data-days="3 a 5 dias" checked class="accent-violet-500 w-4 h-4">
+                    <input type="radio" name="service" value="390" data-name="Landing Page / Cardápio Digital" data-days="3 a 5 dias úteis" checked class="accent-blue-700 w-4 h-4">
                     <div>
-                      <p class="font-bold text-sm text-white">Landing Page / Cardápio Digital</p>
-                      <p class="text-xs text-zinc-400">Página única focada em conversão rápida</p>
+                      <p class="font-bold text-sm text-slate-900">Landing Page / Cardápio Digital</p>
+                      <p class="text-xs text-slate-500">Página única focada em apresentação e contato</p>
                     </div>
                   </div>
-                  <span class="font-extrabold text-sm text-white">R$ 390</span>
+                  <span class="font-bold text-sm text-slate-900">R$ 390</span>
                 </label>
 
-                <label class="flex items-center justify-between p-3.5 rounded-xl border border-zinc-800 bg-zinc-900/60 hover:border-zinc-700 cursor-pointer transition service-card">
+                <label class="flex items-center justify-between p-3.5 rounded-lg border border-slate-200 bg-white hover:border-slate-300 cursor-pointer transition service-card">
                   <div class="flex items-center gap-3">
-                    <input type="radio" name="service" value="690" data-name="Site Profissional Completo" data-days="5 a 8 dias" class="accent-violet-500 w-4 h-4">
+                    <input type="radio" name="service" value="690" data-name="Site Profissional Completo" data-days="5 a 8 dias úteis" class="accent-blue-700 w-4 h-4">
                     <div>
-                      <p class="font-bold text-sm text-white">Site Profissional Completo</p>
-                      <p class="text-xs text-zinc-400">Estrutura completa para empresas e clínicas</p>
+                      <p class="font-bold text-sm text-slate-900">Site Profissional Completo</p>
+                      <p class="text-xs text-slate-500">Estrutura institucional completa com múltiplas seções</p>
                     </div>
                   </div>
-                  <span class="font-extrabold text-sm text-white">R$ 690</span>
+                  <span class="font-bold text-sm text-slate-900">R$ 690</span>
                 </label>
 
-                <label class="flex items-center justify-between p-3.5 rounded-xl border border-zinc-800 bg-zinc-900/60 hover:border-zinc-700 cursor-pointer transition service-card">
+                <label class="flex items-center justify-between p-3.5 rounded-lg border border-slate-200 bg-white hover:border-slate-300 cursor-pointer transition service-card">
                   <div class="flex items-center gap-3">
-                    <input type="radio" name="service" value="450" data-name="Automação para Grupo de Promoções" data-days="3 a 5 dias" class="accent-violet-500 w-4 h-4">
+                    <input type="radio" name="service" value="450" data-name="Automação para Grupo de Promoções" data-days="3 a 5 dias úteis" class="accent-blue-700 w-4 h-4">
                     <div>
-                      <p class="font-bold text-sm text-white">Automação para Grupo de Promoções</p>
-                      <p class="text-xs text-zinc-400">Captura e disparo automático de ofertas</p>
+                      <p class="font-bold text-sm text-slate-900">Automação para Grupo de Promoções</p>
+                      <p class="text-xs text-slate-500">Captura e disparo padronizado de ofertas</p>
                     </div>
                   </div>
-                  <span class="font-extrabold text-sm text-white">R$ 450</span>
+                  <span class="font-bold text-sm text-slate-900">R$ 450</span>
                 </label>
 
-                <label class="flex items-center justify-between p-3.5 rounded-xl border border-zinc-800 bg-zinc-900/60 hover:border-zinc-700 cursor-pointer transition service-card">
+                <label class="flex items-center justify-between p-3.5 rounded-lg border border-slate-200 bg-white hover:border-slate-300 cursor-pointer transition service-card">
                   <div class="flex items-center gap-3">
-                    <input type="radio" name="service" value="490" data-name="Automação de Atendimento WhatsApp" data-days="4 a 6 dias" class="accent-violet-500 w-4 h-4">
+                    <input type="radio" name="service" value="490" data-name="Automação de Atendimento WhatsApp" data-days="4 a 6 dias úteis" class="accent-blue-700 w-4 h-4">
                     <div>
-                      <p class="font-bold text-sm text-white">Automação de Atendimento WhatsApp</p>
-                      <p class="text-xs text-zinc-400">Triagem automática e envio de catálogo</p>
+                      <p class="font-bold text-sm text-slate-900">Automação de Atendimento WhatsApp</p>
+                      <p class="text-xs text-slate-500">Triagem inicial e envio automático de catálogo</p>
                     </div>
                   </div>
-                  <span class="font-extrabold text-sm text-white">R$ 490</span>
+                  <span class="font-bold text-sm text-slate-900">R$ 490</span>
                 </label>
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">2. Adicionais opcionais</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">2. Recursos Adicionais (Opcionais)</label>
               <div class="grid sm:grid-cols-2 gap-2.5">
-                <label class="flex items-center justify-between p-3 rounded-xl border border-zinc-800 bg-zinc-900/50 cursor-pointer hover:border-zinc-700">
-                  <span class="flex items-center gap-2 text-xs font-medium text-zinc-200">
-                    <input type="checkbox" value="100" data-label="Textos persuasivos (Copy)" class="addon-check accent-violet-500 w-4 h-4">
-                    Textos (Copywriting)
+                <label class="flex items-center justify-between p-3 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer hover:border-slate-300">
+                  <span class="flex items-center gap-2 text-xs font-medium text-slate-700">
+                    <input type="checkbox" value="100" data-label="Redação profissional de textos" class="addon-check accent-blue-700 w-4 h-4">
+                    Redação de Textos
                   </span>
-                  <span class="text-xs font-bold text-violet-300">+R$ 100</span>
+                  <span class="text-xs font-bold text-slate-900">+R$ 100</span>
                 </label>
 
-                <label class="flex items-center justify-between p-3 rounded-xl border border-zinc-800 bg-zinc-900/50 cursor-pointer hover:border-zinc-700">
-                  <span class="flex items-center gap-2 text-xs font-medium text-zinc-200">
-                    <input type="checkbox" value="120" data-label="Otimização Google (SEO)" class="addon-check accent-violet-500 w-4 h-4">
+                <label class="flex items-center justify-between p-3 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer hover:border-slate-300">
+                  <span class="flex items-center gap-2 text-xs font-medium text-slate-700">
+                    <input type="checkbox" value="120" data-label="Otimização Google (SEO)" class="addon-check accent-blue-700 w-4 h-4">
                     SEO Google Local
                   </span>
-                  <span class="text-xs font-bold text-violet-300">+R$ 120</span>
+                  <span class="text-xs font-bold text-slate-900">+R$ 120</span>
                 </label>
 
-                <label class="flex items-center justify-between p-3 rounded-xl border border-zinc-800 bg-zinc-900/50 cursor-pointer hover:border-zinc-700">
-                  <span class="flex items-center gap-2 text-xs font-medium text-zinc-200">
-                    <input type="checkbox" value="80" data-label="Formulário + Planilha Leads" class="addon-check accent-violet-500 w-4 h-4">
+                <label class="flex items-center justify-between p-3 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer hover:border-slate-300">
+                  <span class="flex items-center gap-2 text-xs font-medium text-slate-700">
+                    <input type="checkbox" value="80" data-label="Formulário + Planilha de Leads" class="addon-check accent-blue-700 w-4 h-4">
                     Leads na Planilha
                   </span>
-                  <span class="text-xs font-bold text-violet-300">+R$ 80</span>
+                  <span class="text-xs font-bold text-slate-900">+R$ 80</span>
                 </label>
 
-                <label class="flex items-center justify-between p-3 rounded-xl border border-zinc-800 bg-zinc-900/50 cursor-pointer hover:border-zinc-700">
-                  <span class="flex items-center gap-2 text-xs font-medium text-zinc-200">
-                    <input type="checkbox" value="90" data-label="Configuração de Domínio próprio" class="addon-check accent-violet-500 w-4 h-4">
+                <label class="flex items-center justify-between p-3 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer hover:border-slate-300">
+                  <span class="flex items-center gap-2 text-xs font-medium text-slate-700">
+                    <input type="checkbox" value="90" data-label="Configuração de Domínio Próprio" class="addon-check accent-blue-700 w-4 h-4">
                     Domínio Próprio
                   </span>
-                  <span class="text-xs font-bold text-violet-300">+R$ 90</span>
+                  <span class="text-xs font-bold text-slate-900">+R$ 90</span>
                 </label>
               </div>
             </div>
@@ -431,32 +563,36 @@
 
           <!-- Resumo -->
           <div class="md:col-span-5">
-            <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 h-full flex flex-col justify-between">
+            <div class="rounded-xl bg-slate-900 text-white p-6 h-full flex flex-col justify-between">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-zinc-400">Resumo da Simulação</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Resumo da Proposta</p>
                 <p id="summary-service" class="text-base font-bold text-white mt-2">Landing Page / Cardápio Digital</p>
-                <p id="summary-addons" class="text-xs text-zinc-400 mt-1">Sem adicionais selecionados</p>
+                <p id="summary-addons" class="text-xs text-slate-400 mt-1">Sem adicionais selecionados</p>
 
-                <div class="my-6 pt-5 border-t border-zinc-800">
-                  <div class="flex items-center justify-between text-xs text-zinc-400 mb-1">
+                <div class="my-6 pt-5 border-t border-slate-800 space-y-2">
+                  <div class="flex items-center justify-between text-xs text-slate-400">
                     <span>Prazo estimado:</span>
-                    <span id="summary-days" class="font-semibold text-zinc-200">3 a 5 dias</span>
+                    <span id="summary-days" class="font-semibold text-slate-200">3 a 5 dias úteis</span>
                   </div>
-                  <div class="flex items-baseline justify-between mt-3">
-                    <span class="text-sm text-zinc-300">Investimento total:</span>
-                    <span id="summary-total" class="text-3xl font-extrabold text-emerald-400">R$ 390</span>
+                  <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span>Condição:</span>
+                    <span class="font-semibold text-slate-200">50% entrada / 50% entrega</span>
+                  </div>
+                  <div class="flex items-baseline justify-between pt-4 border-t border-slate-800 mt-3">
+                    <span class="text-sm text-slate-300">Investimento total:</span>
+                    <span id="summary-total" class="text-3xl font-extrabold text-white">R$ 390</span>
                   </div>
                 </div>
               </div>
 
               <div>
                 <a id="whatsapp-quote-btn" href="#" target="_blank" rel="noopener"
-                   class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-500/20">
-                  <span>Enviar no WhatsApp</span>
+                   class="w-full py-3.5 px-4 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
+                  <span>Solicitar Proposta no WhatsApp</span>
                   <span>→</span>
                 </a>
-                <p class="text-[11px] text-zinc-500 text-center mt-2.5">
-                  Resposta rápida direto comigo, sem compromisso.
+                <p class="text-[11px] text-slate-400 text-center mt-2.5">
+                  Atendimento direto sem compromisso.
                 </p>
               </div>
             </div>
@@ -466,124 +602,152 @@
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="border-t border-zinc-900 py-10 text-center text-xs text-zinc-500">
-    <div class="max-w-6xl mx-auto px-4">
-      <p class="text-zinc-300 font-semibold text-sm mb-1">Vitória Alves — Sites Profissionais & Automações</p>
-      <p>Desenvolvido com foco em performance, design moderno e resultados reais.</p>
+  <!-- Footer Institucional -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 py-14 text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+      <div>
+        <div class="flex items-center gap-2.5 mb-3">
+          <span class="w-8 h-8 rounded-lg bg-blue-700 text-white font-display font-bold text-xs flex items-center justify-center">VA</span>
+          <span class="font-display font-bold text-base text-white">Vitória Alves</span>
+        </div>
+        <p class="text-xs leading-relaxed text-slate-400">
+          Desenvolvimento de sites institucionais, landing pages responsivas e automações de atendimento para negócios em todo o Brasil.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Navegação</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#projetos" class="hover:text-white transition">Projetos Publicados</a></li>
+          <li><a href="#processo" class="hover:text-white transition">Etapas de Desenvolvimento</a></li>
+          <li><a href="#automacoes" class="hover:text-white transition">Automações WhatsApp</a></li>
+          <li><a href="#simulador" class="hover:text-white transition">Simulador de Orçamento</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Contato e Verificação</h4>
+        <ul class="space-y-2 text-xs">
+          <li>WhatsApp Comercial: <a href="https://wa.me/5518991195571" target="_blank" rel="noopener" class="text-slate-200 hover:underline">(18) 99119-5571</a></li>
+          <li>E-mail: <a href="mailto:vgoncalvesalves0@gmail.com" class="text-slate-200 hover:underline">vgoncalvesalves0@gmail.com</a></li>
+          <li>GitHub: <a href="https://github.com/Vitoria-alves1" target="_blank" rel="noopener" class="text-slate-200 hover:underline">github.com/Vitoria-alves1</a></li>
+          <li>Base de Operação: São Paulo — SP (Atendimento Remoto)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <p>© 2026 Vitória Alves — Desenvolvimento Web &amp; Automações.</p>
+      <p>Todos os projetos entregues com código-fonte e propriedade integral do cliente.</p>
     </div>
   </footer>
 
-  <!-- Botão Flutuante WhatsApp -->
-  <a href="https://wa.me/5518991195571?text=Oi%20Vit%C3%B3ria!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"
+  <!-- Botão Flutuante Discreto -->
+  <a href="https://wa.me/5518991195571?text=Ol%C3%A1%20Vit%C3%B3ria%2C%20vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"
      aria-label="Falar no WhatsApp"
-     class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 flex items-center justify-center shadow-2xl shadow-emerald-500/30 transition transform hover:scale-105">
-    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 005.74 1.46h.01c6.58 0 11.91-5.33 11.91-11.9 0-3.18-1.24-6.17-3.47-8.42zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+     class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-semibold text-xs flex items-center gap-2 shadow-lg transition">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span>Falar no WhatsApp</span>
   </a>
 
   <script>
     const WHATSAPP_NUMBER = "5518991195571";
 
+    // Menu Mobile
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    mobileMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // Projetos Publicados
     const projects = [
       {
         title: "Escritório de Advocacia",
         niche: "Jurídico & Consultoria",
-        desc: "Layout sóbrio e elegante com áreas de atuação, credibilidade profissional e botão direto para agendamento de consulta.",
+        desc: "Portal institucional com apresentações das áreas de atuação, calculadoras trabalhistas e triagem inicial estruturada para WhatsApp.",
         url: "https://vitoria-alves1.github.io/teste-advocacia/",
-        accent: "from-amber-500/20 to-zinc-900",
-        badge: "Autoridade"
+        tag: "Institucional"
       },
       {
         title: "Clínica Odontológica",
         niche: "Saúde & Odontologia",
-        desc: "Página moderna apresentando tratamentos, estrutura da clínica e agendamento rápido pelo WhatsApp no celular.",
+        desc: "Site responsivo com catálogo de especialidades, apresentação da estrutura clínica e agendamento direto pelo celular.",
         url: "https://vitoria-alves1.github.io/site-dentista/",
-        accent: "from-sky-500/20 to-zinc-900",
-        badge: "Saúde"
+        tag: "Saúde"
       },
       {
         title: "Personal Trainer & Consultoria",
-        niche: "Fitness & Saúde",
-        desc: "Focado em venda de planos de treino online e presencial, transformações e captação direta de alunos.",
+        niche: "Esporte & Performance",
+        desc: "Plataforma de apresentação profissional com calculadora metabólica interativa, alternador de planos e captação de alunos.",
         url: "https://vitoria-alves1.github.io/personal-trainer-e-consultoria/",
-        accent: "from-emerald-500/20 to-zinc-900",
-        badge: "Alta Conversão"
+        tag: "Consultoria"
       },
       {
         title: "Cardápio Digital Hamburgueria",
-        niche: "Delivery & Gastronomia",
-        desc: "Cardápio interativo leve e apetitoso feito para clientes pedirem direto no WhatsApp sem pagar taxas de aplicativos.",
+        niche: "Gastronomia & Delivery",
+        desc: "Catálogo interativo leve com montagem de pedidos e envio direto para o WhatsApp da loja sem taxas de intermediação.",
         url: "https://vitoria-alves1.github.io/cardapio-hamburgueria/",
-        accent: "from-orange-500/20 to-zinc-900",
-        badge: "Delivery"
+        tag: "Delivery"
       },
       {
         title: "Salão de Beleza & Estética",
         niche: "Beleza & Bem-estar",
-        desc: "Vitrine visual com catálogo de serviços, combos e agendamento prático para clientes pelo celular.",
+        desc: "Vitrine digital organizada por categorias de serviços, pacotes promocionais e agendamento rápido para clientes.",
         url: "https://vitoria-alves1.github.io/salao-de-beleza/",
-        accent: "from-pink-500/20 to-zinc-900",
-        badge: "Estética"
+        tag: "Serviços"
       }
     ];
 
     const grid = document.getElementById("projects-grid");
-    projects.forEach((proj, idx) => {
-      const waMsg = encodeURIComponent(`Oi Vitória! Vi o modelo "${proj.title}" no seu portfólio e quero um site parecido para o meu negócio.`);
+    projects.forEach((proj) => {
+      const waMsg = encodeURIComponent(`Olá Vitória, analisei o projeto "${proj.title}" no seu portfólio e gostaria de conversar sobre um modelo adaptado para o meu negócio.`);
       const card = document.createElement("div");
-      card.className = "glass rounded-2xl overflow-hidden border border-zinc-800 flex flex-col justify-between hover:border-violet-500/40 transition";
+      card.className = "bg-white rounded-xl overflow-hidden border border-slate-200 flex flex-col justify-between hover:border-blue-300 transition shadow-sm";
       card.innerHTML = `
         <div>
-          <!-- Top Browser Bar -->
-          <div class="px-4 py-2.5 bg-zinc-900/90 border-b border-zinc-800 flex items-center justify-between">
+          <!-- Barra superior estilo navegador -->
+          <div class="px-4 py-2.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
             <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/70"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-amber-500/70"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
             </div>
-            <span class="text-[11px] font-semibold text-zinc-400">${proj.niche}</span>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-violet-500/15 text-violet-300 font-bold">${proj.badge}</span>
+            <span class="text-[11px] font-medium text-slate-500">${proj.niche}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700 font-semibold">${proj.tag}</span>
           </div>
 
-          <!-- Preview Area -->
-          <div id="preview-box-${idx}" class="relative h-48 bg-gradient-to-br ${proj.accent} flex flex-col items-center justify-center p-5 text-center border-b border-zinc-800/80">
-            <p class="text-sm font-bold text-white mb-3">${proj.title}</p>
-            <div class="flex flex-wrap items-center justify-center gap-2">
-              <a href="${proj.url}" target="_blank" rel="noopener"
-                 class="px-3.5 py-2 rounded-lg bg-white text-zinc-950 font-bold text-xs hover:bg-zinc-200 transition">
-                Abrir Site ao Vivo ↗
-              </a>
-              <button type="button" onclick="loadLiveFrame(${idx}, '${proj.url}')"
-                 class="px-3 py-2 rounded-lg bg-zinc-900/80 border border-zinc-700 text-zinc-200 font-semibold text-xs hover:border-violet-400 transition">
-                Prévia Aqui
-              </button>
+          <!-- Prévia Visual Real em Miniatura -->
+          <a href="${proj.url}" target="_blank" rel="noopener" class="block preview-scale-wrap border-b border-slate-200 group">
+            <iframe src="${proj.url}" title="Prévia ${proj.title}" loading="lazy" tabindex="-1"></iframe>
+            <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/35 transition flex items-center justify-center">
+              <span class="opacity-0 group-hover:opacity-100 transition px-3.5 py-2 rounded-lg bg-white text-slate-900 font-semibold text-xs shadow">
+                Abrir Projeto Publicado ↗
+              </span>
             </div>
-          </div>
+          </a>
 
           <div class="p-5">
-            <h3 class="font-bold text-lg text-white">${proj.title}</h3>
-            <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">${proj.desc}</p>
+            <h3 class="font-bold text-lg text-slate-900">${proj.title}</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${proj.desc}</p>
           </div>
         </div>
 
-        <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
-          <a href="${proj.url}" target="_blank" rel="noopener" class="text-xs font-bold text-zinc-300 hover:text-white">
-            Ver link completo →
+        <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2 border-t border-slate-100">
+          <a href="${proj.url}" target="_blank" rel="noopener" class="text-xs font-semibold text-slate-700 hover:text-blue-700">
+            Acessar site ao vivo ↗
           </a>
           <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}" target="_blank" rel="noopener"
-             class="px-3.5 py-2 rounded-lg bg-violet-600/20 hover:bg-violet-600 text-violet-300 hover:text-white border border-violet-500/30 text-xs font-bold transition">
-            Quero um assim
+             class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+            Solicitar orçamento
           </a>
         </div>
       `;
       grid.appendChild(card);
     });
-
-    function loadLiveFrame(idx, url) {
-      const box = document.getElementById(`preview-box-${idx}`);
-      box.className = "relative h-64 bg-zinc-900 border-b border-zinc-800 overflow-hidden";
-      box.innerHTML = `<iframe src="${url}" class="w-full h-full border-0" loading="lazy"></iframe>`;
-    }
 
     // Simulador de Orçamento
     const radios = document.querySelectorAll('input[name="service"]');
@@ -603,11 +767,11 @@
       document.querySelectorAll('.service-card').forEach(card => {
         const input = card.querySelector('input');
         if (input.checked) {
-          card.classList.add('border-violet-500', 'bg-violet-500/10');
-          card.classList.remove('border-zinc-800', 'bg-zinc-900/60');
+          card.classList.add('border-blue-600', 'bg-blue-50/50');
+          card.classList.remove('border-slate-200', 'bg-white');
         } else {
-          card.classList.remove('border-violet-500', 'bg-violet-500/10');
-          card.classList.add('border-zinc-800', 'bg-zinc-900/60');
+          card.classList.remove('border-blue-600', 'bg-blue-50/50');
+          card.classList.add('border-slate-200', 'bg-white');
         }
       });
 
@@ -626,7 +790,12 @@
         ? `Adicionais: ${chosenAddons.join(', ')}`
         : 'Sem adicionais selecionados';
 
-      const msg = `Oi Vitória! Fiz uma simulação no seu portfólio:\n\n• Serviço: ${serviceName}\n• Adicionais: ${chosenAddons.length > 0 ? chosenAddons.join(', ') : 'Nenhum'}\n• Investimento estimado: R$ ${total}\n\nPodemos conversar sobre o meu projeto?`;
+      const msg = `Olá Vitória, realizei uma simulação de orçamento no seu portfólio:\n\n` +
+                  `- Serviço: ${serviceName}\n` +
+                  `- Adicionais: ${chosenAddons.length > 0 ? chosenAddons.join(', ') : 'Nenhum'}\n` +
+                  `- Prazo estimado: ${days}\n` +
+                  `- Investimento total: R$ ${total}\n\n` +
+                  `Gostaria de conversar sobre o desenvolvimento do meu projeto.`;
       quoteBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
